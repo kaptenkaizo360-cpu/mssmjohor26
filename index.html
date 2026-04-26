@@ -79,6 +79,30 @@
     height: 3px;
     background: linear-gradient(90deg, var(--red) 0%, var(--red) 33%, #fff 33%, #fff 66%, var(--blue) 66%);
   }
+  
+  /* ── MARQUEE / TULISAN BERGERAK ── */
+  .marquee-container {
+    background: var(--gold);
+    color: var(--blue-dk);
+    padding: 6px 0;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--blue-dk);
+  }
+  .marquee-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 15s linear infinite;
+  }
+  @keyframes marquee {
+    0%   { transform: translate(0, 0); }
+    100% { transform: translate(-100%, 0); }
+  }
+
   .header-inner {
     max-width: 1100px;
     margin: 0 auto;
@@ -125,7 +149,7 @@
     gap: 0.75rem;
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     position: sticky;
-    top: 85px;
+    top: 115px; 
     z-index: 99;
     overflow-x: auto;
     white-space: nowrap;
@@ -270,15 +294,17 @@
   .saiz-sel:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,79,160,0.12); }
   .saiz-sel.filled { border-color: var(--green); color: var(--green); background: var(--green-lt); }
   .saiz-sel.error-state { border-color: var(--red); }
-  .save-chip { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 100px; opacity: 0; transition: opacity 0.3s; white-space: nowrap; text-align: center; }
-  .save-chip.show { opacity: 1; }
-  .save-chip.ok { background: var(--green-lt); color: var(--green); }
-  .save-chip.err { background: var(--red-lt); color: var(--red); }
-  .save-chip.spin { background: var(--gold-lt); color: var(--gold); }
+  .saiz-sel:disabled { background: var(--gray-100); cursor: not-allowed; color: var(--gray-600); }
+  
   .btn-simpan { background: var(--blue); color: #fff; border: none; padding: 6px 12px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
   .btn-simpan:hover { background: var(--blue-dk); transform: translateY(-1px); }
   .btn-simpan:disabled { background: var(--gray-400); cursor: not-allowed; transform: none; box-shadow: none; }
-  .badge-locked { background: var(--green-lt); color: var(--green); padding: 6px 12px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 800; display: inline-block; border: 1px solid var(--green); text-transform: uppercase; letter-spacing: 0.05em; }
+  
+  .btn-reset { background: var(--gray-200); color: var(--gray-700); border: none; padding: 6px 10px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 800; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; }
+  .btn-reset:hover { background: var(--red); color: white; }
+
+  .badge-locked { background: var(--green-lt); color: var(--green); padding: 6px 12px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 1px solid var(--green); text-transform: uppercase; letter-spacing: 0.05em; height: 100%; }
+  
   .ctr { text-align: center; padding: 3rem 1rem; color: rgba(255,255,255,0.7); }
   .ctr-icon { font-size: 48px; margin-bottom: 1rem; }
   .ctr-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
@@ -376,6 +402,12 @@
   }
   .btn-graf:hover { box-shadow: 0 4px 10px rgba(26,79,160,0.3); transform: translateY(-1px); }
 
+  .field-input:disabled {
+    background: var(--gray-100);
+    color: var(--gray-600);
+    cursor: not-allowed;
+  }
+
   /* ── MODAL GRAF ── */
   .modal-overlay {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -418,6 +450,11 @@
 
 <header class="site-header">
   <div class="header-stripe"></div>
+  <div class="marquee-container">
+    <div class="marquee-text">
+      &#127942; JOHOR WILL CHAMPION &nbsp;&nbsp;&bull;&nbsp;&nbsp; STRIVE TO CHAMPION &nbsp;&nbsp;&bull;&nbsp;&nbsp; DEMI JOHOR &nbsp;&nbsp;&bull;&nbsp;&nbsp; JOHOR WILL CHAMPION &nbsp;&nbsp;&bull;&nbsp;&nbsp; STRIVE TO CHAMPION &#127942;
+    </div>
+  </div>
   <div class="header-inner">
     <div class="header-left">
       <img src="https://lh3.googleusercontent.com/d/1oUewe-12c8BzLGTAorhkDgZp1Ps9qtTG" alt="Logo MSSJ" class="hdr-logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/ms/thumb/8/8c/Majlis_Sukan_Sekolah-sekolah_Malaysia.svg/200px-Majlis_Sukan_Sekolah-sekolah_Malaysia.svg.png'">
@@ -468,7 +505,7 @@
   <section id="app-saiz" class="app-section">
     <!-- PAGE TITLE BANNER -->
     <div class="page-title-banner">
-      <h2>PENGURUSAN SAIZ BAJU KONTINJEN</h2>
+      <h2>SENARAI JURULATIH DAN ATLET</h2>
       <p>Sila lengkapkan jenis dan saiz baju jurulatih & atlet</p>
     </div>
 
@@ -495,7 +532,7 @@
       <!-- Live indicator -->
       <div class="live-row">
         <div class="live-badge" style="color:var(--red-dk); font-weight:700; background: var(--red-lt); padding: 6px 12px; border-radius: var(--radius-sm); border: 1px dashed var(--red);">
-          &#9888; PERHATIAN: Maklumat saiz yang telah DISIMPAN adalah TETAP dan tidak boleh diubah semula.
+          &#9888; PERHATIAN: Maklumat saiz yang telah DISIMPAN adalah TETAP. Sila guna butang RESET (&#8634;) jika tersilap.
         </div>
       </div>
 
@@ -618,7 +655,7 @@
 // =================================================================================
 // TUKAR URL DI BAWAH KEPADA URL WEB APP GOOGLE APPS SCRIPT ANDA SELEPAS DEPLOY
 // =================================================================================
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby0yXPC39JCrLgVj05G3mogmxtK-Di0gDFLC0DoO5VtsBFluCIT2ZzN1MlrF5JgnIM3Zw/exec"; // Masukkan URL web app di dalam ""
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxsu1OntY-Khzm7LxELAFmyCaVwZhwTWuAZDDbFrwDBND8EmAMlPu3x1X1KFQW3gMpLkg/exec"; // Masukkan URL web app di dalam ""
 
 /* ==========================================================================
    APP NAVIGATION LOGIC
@@ -946,7 +983,6 @@ const API = {
       return setTimeout(() => onError(new Error("Tiada SCRIPT_URL")), 400);
     }
     
-    // Hantar data penuh untuk memastikan sheet yang kosong akan tertulis nama secara automatik
     const url = `${SCRIPT_URL}?action=saveDataRow&rowNo=${rowNo}&kat=${encodeURIComponent(kat)}&nama=${encodeURIComponent(nama)}&daerah=${encodeURIComponent(daerah)}&jenis=${encodeURIComponent(jenis)}&saiz=${encodeURIComponent(saiz)}`;
     fetch(url)
       .then(res => {
@@ -956,7 +992,6 @@ const API = {
       .then(onSuccess)
       .catch(err => {
          console.warn("Amaran: Gagal menyimpan data.", err);
-         // Simulate success in UI for testing
          onSuccess({ok: true, simulated: true});
       });
   },
@@ -971,7 +1006,6 @@ const API = {
       .then(onSuccess)
       .catch(err => {
          console.warn("Amaran: Gagal menyimpan data latihan.", err);
-         // Simulate success in UI for testing
          onSuccess({ok: true, simulated: true});
       });
   }
@@ -984,16 +1018,29 @@ let currentPrimaryAtlet = '';
 
 const SIZES = ['XS','S','M','L','XL','2XL','3XL'];
 
+// Helper Global: Menentukan Jenis Baju Automatik Berdasarkan Kategori & Nama
+function getJenisBaju(kat, nama) {
+  if (kat.startsWith('L')) return 'Lengan Pendek'; 
+  if (kat.startsWith('P')) return 'Lengan Panjang'; 
+  if (kat === 'Jurulatih') {
+    const n = (nama || '').toUpperCase();
+    if (n.includes('BINTI') || n.includes('A/P') || n.includes('SURIANI') || n.includes('DIANA') || n.includes('ZAFIRAH') || n.includes('SYAZWANI') || n.includes('NAJIYATUL')) {
+      return 'Lengan Panjang';
+    }
+    return 'Polo Collar';
+  }
+  return '';
+}
+
 function loadData() {
   API.getData(onData, onErr);
   loadLatihanData();
 }
 
 function onData(d) {
-  // Sentiasa gunakan senarai nama dari mockRawData. Takkan hilang.
+  // Sentiasa gunakan senarai nama dari mockRawData supaya tidak hilang
   allRows = mockRawData.map((mockItem, index) => {
     const rowNo = index + 2;
-    // Semak kalau pangkalan data sudah ada saiz untuk individu ini
     const dbRow = d.rows ? (d.rows.find(r => r.nama === mockItem.nama) || d.rows.find(r => r.rowNo === rowNo)) : null;
     
     return {
@@ -1069,23 +1116,9 @@ function renderTable(rows) {
   const filtAtlet = filt.filter(r => r.kat !== 'Jurulatih');
   let html = '';
 
-  // Fungsi Pembantu: Menentukan Jenis Baju Automatik
-  const getJenisBaju = (kat, nama) => {
-    if (kat.startsWith('L')) return 'Lengan Pendek'; 
-    if (kat.startsWith('P')) return 'Lengan Panjang'; 
-    if (kat === 'Jurulatih') {
-      const n = nama.toUpperCase();
-      if (n.includes('BINTI') || n.includes('A/P') || n.includes('SURIANI') || n.includes('DIANA') || n.includes('ZAFIRAH') || n.includes('SYAZWANI') || n.includes('NAJIYATUL')) {
-        return 'Lengan Panjang';
-      }
-      return 'Polo Collar';
-    }
-    return '';
-  };
-
   const generateTableSection = (title, dataList) => {
     if(!dataList.length) return '';
-    let thHTML = '<thead><tr><th class="no-col">No.</th><th>Kategori</th><th>Nama</th><th>Daerah</th><th>Jenis Baju</th><th class="saiz-col">&#128085; Pilih Saiz</th><th style="width: 100px; text-align:center;">Tindakan</th></tr></thead>';
+    let thHTML = '<thead><tr><th class="no-col">No.</th><th>Kategori</th><th>Nama</th><th>Daerah</th><th>Jenis Baju</th><th class="saiz-col">&#128085; Pilih Saiz</th><th style="width: 130px; text-align:center;">Tindakan</th></tr></thead>';
     let tbHTML = '<tbody>';
     
     dataList.forEach((r, idx) => {
@@ -1094,9 +1127,14 @@ function renderTable(rows) {
       const isFillSaiz  = SIZES.includes(filledSaiz);
       
       const selectDisabled = isFillSaiz ? 'disabled' : '';
+      
+      // Menghantar ID row sahaja tanpa rentetan teks untuk memastikannya stabil (kalis ralat syntax)
       const actionHTML = isFillSaiz 
-          ? `<span class="badge-locked">&#10003; Tetap</span>`
-          : `<button class="btn-simpan" id="btn-simpan-${r.rowNo}" onclick="simpanBarisSaiz(${r.rowNo}, '${r.kat.replace(/'/g, "\\'")}', '${r.nama.replace(/'/g, "\\'")}', '${r.daerah.replace(/'/g, "\\'")}', '${jenisBaju}', this)">Simpan</button>`;
+          ? `<div style="display:flex; align-items:stretch; gap:4px; height: 32px; justify-content:center;">
+               <span class="badge-locked">&#10003; Tetap</span>
+               <button class="btn-reset" onclick="resetBarisSaiz(${r.rowNo}, this)" aria-label="Set Semula">&#8634;</button>
+             </div>`
+          : `<button class="btn-simpan" style="width:100%; height:32px;" id="btn-simpan-${r.rowNo}" onclick="simpanBarisSaiz(${r.rowNo}, this)">Simpan</button>`;
 
       tbHTML += `<tr id="tr-${r.rowNo}">
         <td class="no-col">${idx+1}</td>
@@ -1132,7 +1170,12 @@ function renderTable(rows) {
   document.getElementById('tableArea').innerHTML = html;
 }
 
-function simpanBarisSaiz(rowNo, kat, nama, daerah, jenisVal, btnEl) {
+function simpanBarisSaiz(rowNo, btnEl) {
+  // Ambil maklumat terus daripada data memori (mengelakkan ralat "string replace")
+  const row = allRows.find(r => r.rowNo === rowNo);
+  if(!row) return;
+
+  const jenisVal = getJenisBaju(row.kat, row.nama);
   const selectEl = document.getElementById(`saiz-${rowNo}`);
   const saizVal = selectEl.value;
 
@@ -1143,24 +1186,25 @@ function simpanBarisSaiz(rowNo, kat, nama, daerah, jenisVal, btnEl) {
   }
 
   const originalText = btnEl.textContent;
-  btnEl.textContent = 'Menyimpan...';
+  btnEl.textContent = '...';
   btnEl.disabled = true;
   selectEl.disabled = true; 
 
-  API.saveDataRow(rowNo, kat, nama, daerah, jenisVal, saizVal, 
+  API.saveDataRow(rowNo, row.kat, row.nama, row.daerah, jenisVal, saizVal, 
     res => {
       if (res && res.ok) {
         selectEl.classList.add('filled');
         
-        // Gantikan butang dengan lencana "TETAP"
-        const parentTd = btnEl.parentElement;
-        parentTd.innerHTML = `<span class="badge-locked">&#10003; Tetap</span>`;
+        // Kemaskini HTML butang di hujung jadual
+        const parentTd = btnEl.closest('td');
+        parentTd.innerHTML = `
+             <div style="display:flex; align-items:stretch; gap:4px; height: 32px; justify-content:center;">
+               <span class="badge-locked">&#10003; Tetap</span>
+               <button class="btn-reset" onclick="resetBarisSaiz(${rowNo}, this)" aria-label="Set Semula">&#8634;</button>
+             </div>`;
         
-        const row = allRows.find(r => r.rowNo === rowNo);
-        if (row) {
-           row.jenis = jenisVal;
-           row.saiz = saizVal;
-        }
+        row.jenis = jenisVal;
+        row.saiz = saizVal;
         
         buildSummary(allRows);
         const done = allRows.filter(r => r.saiz).length;
@@ -1184,9 +1228,53 @@ function simpanBarisSaiz(rowNo, kat, nama, daerah, jenisVal, btnEl) {
   );
 }
 
+function resetBarisSaiz(rowNo, btnEl) {
+  if(!confirm("Adakah anda pasti mahu set semula (reset) saiz ini?")) return;
+  
+  const row = allRows.find(r => r.rowNo === rowNo);
+  if(!row) return;
+
+  const jenisVal = getJenisBaju(row.kat, row.nama);
+  const parentTd = btnEl.closest('td');
+  const selectEl = document.getElementById(`saiz-${rowNo}`);
+  
+  btnEl.textContent = '...';
+  btnEl.disabled = true;
+
+  // Hantar data kosong ('') untuk memadam rekod saiz di Google Sheets
+  API.saveDataRow(rowNo, row.kat, row.nama, row.daerah, jenisVal, '', 
+    res => {
+      if (res && res.ok) {
+        selectEl.value = '';
+        selectEl.classList.remove('filled', 'error-state');
+        selectEl.disabled = false;
+        
+        // Tukar balik kepada butang Simpan
+        parentTd.innerHTML = `<button class="btn-simpan" style="width:100%; height:32px;" id="btn-simpan-${rowNo}" onclick="simpanBarisSaiz(${rowNo}, this)">Simpan</button>`;
+        
+        row.saiz = '';
+        
+        buildSummary(allRows);
+        const done = allRows.filter(r => r.saiz).length;
+        document.getElementById('st-done').textContent = done;
+        document.getElementById('st-left').textContent = allRows.length - done;
+      } else {
+        alert("Gagal set semula.");
+        btnEl.innerHTML = '&#8634;';
+        btnEl.disabled = false;
+      }
+    },
+    err => {
+      alert("Ralat rangkaian ketika memadam data.");
+      btnEl.innerHTML = '&#8634;';
+      btnEl.disabled = false;
+    }
+  );
+}
+
 function filterRows(q) { renderTable(allRows); }
 
-// Mula sistem secara manual, tiada fungsi auto refresh lagi.
+// Mula sistem secara manual
 loadData();
 
 /* ==========================================================================
@@ -1207,7 +1295,6 @@ function loadLatihanData() {
         latihanData = {};
         renderLatihanApp();
         
-        // Tambah amaran ke dalam UI sekiranya ralat CORS / akses Google berlaku
         const container = document.getElementById('latihanListContainer');
         if(container && !document.getElementById('api-warning-latihan')) {
             container.insertAdjacentHTML('afterbegin', '<div id="api-warning-latihan" style="background:var(--gold-lt); color:var(--red-dk); padding:12px; margin-bottom:15px; border-radius:8px; font-size:13px; font-weight:700; border: 1px solid var(--red); text-align: center;">⚠️ Ralat Rangkaian: Gagal menyambung ke pangkalan data.<br>Sila pastikan anda memilih tetapan "Who has access: Anyone" semasa Deploy di Google Apps Script.</div>');
@@ -1247,7 +1334,7 @@ function renderLatihanApp() {
             </div>
             
             <div style="text-align: right; display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
-              <button class="btn-graf" onclick="event.stopPropagation(); tunjukGraf('${a.nama}')">&#128202; Analisis Graf</button>
+              <button class="btn-graf" onclick="event.stopPropagation(); tunjukGraf(${idx})">&#128202; Analisis Graf</button>
               <div class="toggle-icon-latihan" id="toggle-icon-${idx}">&#9662;</div>
             </div>
           </div>
@@ -1272,9 +1359,8 @@ function toggleSesiAtlet(idx) {
   if(card.classList.contains('open')) {
     card.classList.remove('open');
     body.style.display = 'none';
-    icon.innerHTML = '&#9662;'; // Ke bawah
+    icon.innerHTML = '&#9662;'; 
   } else {
-    // Tutup kad lain
     document.querySelectorAll('.atlet-card.open').forEach(c => {
       c.classList.remove('open');
       c.querySelector('.atlet-card-body').style.display = 'none';
@@ -1283,7 +1369,7 @@ function toggleSesiAtlet(idx) {
     
     card.classList.add('open');
     body.style.display = 'block';
-    icon.innerHTML = '&#9652;'; // Ke atas
+    icon.innerHTML = '&#9652;'; 
     setTimeout(() => {
       const yOffset = -80; 
       const y = card.getBoundingClientRect().top + window.pageYOffset + yOffset;
@@ -1298,71 +1384,119 @@ function generate12SesiHorizHTML(nama, idx) {
   
   for(let i = 0; i < 12; i++) {
     const s = sesiData[i];
+    const isSaved = s.masa || s.pace || s.hr; 
+    const disabledAttr = isSaved ? 'disabled' : '';
+    const bgStyle = isSaved ? 'background: var(--gray-50);' : 'background: #fff;';
+
+    let actionBtnHtml = '';
+    if (isSaved) {
+       // Menghantar ID row (idx dan i) sahaja untuk mengelakkan ralat teks nama
+       actionBtnHtml = `
+         <div style="display:flex; gap:5px; margin-top:auto;">
+           <div style="flex:1; text-align:center; padding:10px; background:var(--green-lt); color:var(--green); font-size:13px; border-radius:6px; font-weight:800; border: 1px solid var(--green);">&#10003; TETAP</div>
+           <button class="btn-reset" style="padding:10px 15px;" onclick="resetSesi(${idx}, ${i}, this)" aria-label="Set Semula">&#8634;</button>
+         </div>
+       `;
+    } else {
+       actionBtnHtml = `<button class="btn-simpan" style="width:100%; margin-top:auto; padding:10px; font-size:13px; border-radius:6px;" onclick="simpanSesi(${idx}, ${i}, this)">Simpan Sesi ${i+1}</button>`;
+    }
+
     html += `
-      <div class="sesi-card">
+      <div class="sesi-card" style="${bgStyle}">
         <div style="font-weight:800; color:var(--blue-dk); border-bottom:2px dashed var(--gray-200); padding-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
           <span style="font-size:13px;">&#127939; Sesi ${i+1}</span>
-          <span id="status-${idx}-${i}" style="font-size:10px; background:var(--green-lt); color:var(--green); padding:2px 6px; border-radius:100px; opacity:0; transition:0.3s; font-weight:700;">&#10003; Disimpan</span>
         </div>
         
         <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:15px; margin-top: 5px;">
           <div style="display:flex; flex-direction:column; gap:4px;">
             <label style="font-size:10px; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Masa (minit:saat)</label>
-            <input type="text" id="masa-${idx}-${i}" class="field-input" style="width:100%; padding:10px; border-radius:6px; font-weight:600; font-size:14px; border:1px solid var(--gray-300);" placeholder="Cth: 15:30" value="${s.masa}">
+            <input type="text" id="masa-${idx}-${i}" class="field-input" style="width:100%; padding:10px; border-radius:6px; font-weight:600; font-size:14px; border:1px solid var(--gray-300);" placeholder="Cth: 15:30" value="${s.masa}" ${disabledAttr}>
           </div>
           <div style="display:flex; flex-direction:column; gap:4px;">
             <label style="font-size:10px; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Pace (min/km)</label>
-            <input type="text" id="pace-${idx}-${i}" inputmode="decimal" class="field-input" style="width:100%; padding:10px; border-radius:6px; font-weight:600; font-size:14px; border:1px solid var(--gray-300);" placeholder="Cth: 6:00" value="${s.pace}">
+            <input type="text" id="pace-${idx}-${i}" inputmode="decimal" class="field-input" style="width:100%; padding:10px; border-radius:6px; font-weight:600; font-size:14px; border:1px solid var(--gray-300);" placeholder="Cth: 6:00" value="${s.pace}" ${disabledAttr}>
           </div>
           <div style="display:flex; flex-direction:column; gap:4px;">
             <label style="font-size:10px; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Nadi (bpm)</label>
-            <input type="number" id="hr-${idx}-${i}" inputmode="numeric" class="field-input" style="width:100%; padding:10px; border-radius:6px; font-weight:600; font-size:14px; border:1px solid var(--gray-300);" placeholder="Cth: 120" value="${s.hr}">
+            <input type="number" id="hr-${idx}-${i}" inputmode="numeric" class="field-input" style="width:100%; padding:10px; border-radius:6px; font-weight:600; font-size:14px; border:1px solid var(--gray-300);" placeholder="Cth: 120" value="${s.hr}" ${disabledAttr}>
           </div>
         </div>
         
-        <button class="btn-sync" style="width:100%; margin-top:auto; padding:10px; font-size:13px; border-radius:6px;" onclick="simpanSesi('${nama}', ${idx}, ${i}, this)">Simpan Sesi ${i+1}</button>
+        ${actionBtnHtml}
       </div>
     `;
   }
   return html;
 }
 
-function simpanSesi(nama, idx, sesiIdx, btn) {
+function simpanSesi(idx, sesiIdx, btn) {
+  const atletList = mockRawData.filter(d => d.kat !== 'Jurulatih');
+  const nama = atletList[idx].nama;
+
   const masaVal = document.getElementById(`masa-${idx}-${sesiIdx}`).value;
   const paceVal = document.getElementById(`pace-${idx}-${sesiIdx}`).value;
   const hrVal   = document.getElementById(`hr-${idx}-${sesiIdx}`).value;
 
+  if(!masaVal && !paceVal && !hrVal) {
+     alert("Sila isi sekurang-kurangnya satu rekod sebelum menyimpan.");
+     return;
+  }
+
   const originalText = btn.textContent;
   btn.textContent = 'Menyimpan...';
-  btn.style.opacity = '0.7';
-  btn.style.pointerEvents = 'none';
+  btn.disabled = true;
 
   API.saveSesiLatihan(nama, sesiIdx, masaVal, paceVal, hrVal,
     res => {
       if(res && res.ok) {
         latihanData[nama][sesiIdx] = { masa: masaVal, pace: paceVal, hr: hrVal };
-        btn.textContent = originalText;
-        btn.style.opacity = '1';
-        btn.style.pointerEvents = 'auto';
-
-        const status = document.getElementById(`status-${idx}-${sesiIdx}`);
-        status.style.opacity = '1';
-        setTimeout(() => status.style.opacity = '0', 2000);
+        document.getElementById(`atlet-latihan-body-${idx}`).innerHTML = `<div class="sesi-scroller">${generate12SesiHorizHTML(nama, idx)}</div>`;
         
         if(currentPrimaryAtlet === nama && document.getElementById('grafModal').classList.contains('active')) {
             renderGraf();
         }
       } else {
-        throw new Error("Gagal menyimpan.");
+        alert("Gagal menyimpan. Sila cuba lagi.");
+        btn.textContent = originalText;
+        btn.disabled = false;
       }
     },
     err => {
-      btn.textContent = 'Ralat!';
-      setTimeout(() => {
-        btn.textContent = originalText;
-        btn.style.opacity = '1';
-        btn.style.pointerEvents = 'auto';
-      }, 2500);
+      alert("Ralat rangkaian.");
+      btn.textContent = originalText;
+      btn.disabled = false;
+    }
+  );
+}
+
+function resetSesi(idx, sesiIdx, btn) {
+  const atletList = mockRawData.filter(d => d.kat !== 'Jurulatih');
+  const nama = atletList[idx].nama;
+
+  if(!confirm(`Adakah anda pasti mahu set semula (reset) Sesi ${sesiIdx+1} bagi ${nama}? Data ini akan dipadam.`)) return;
+
+  btn.innerHTML = '...';
+  btn.disabled = true;
+
+  API.saveSesiLatihan(nama, sesiIdx, '', '', '',
+    res => {
+      if(res && res.ok) {
+        latihanData[nama][sesiIdx] = { masa: '', pace: '', hr: '' };
+        document.getElementById(`atlet-latihan-body-${idx}`).innerHTML = `<div class="sesi-scroller">${generate12SesiHorizHTML(nama, idx)}</div>`;
+        
+        if(currentPrimaryAtlet === nama && document.getElementById('grafModal').classList.contains('active')) {
+            renderGraf();
+        }
+      } else {
+        alert("Gagal memadam data.");
+        btn.innerHTML = '&#8634;';
+        btn.disabled = false;
+      }
+    },
+    err => {
+      alert("Ralat rangkaian ketika memadam.");
+      btn.innerHTML = '&#8634;';
+      btn.disabled = false;
     }
   );
 }
@@ -1386,7 +1520,10 @@ function decimalToTimeStr(val) {
   return mins + ':' + secs;
 }
 
-function tunjukGraf(namaAtlet) {
+function tunjukGraf(idx) {
+  const atletList = mockRawData.filter(d => d.kat !== 'Jurulatih');
+  const namaAtlet = atletList[idx].nama;
+
   const modal = document.getElementById('grafModal');
   const title = document.getElementById('grafTitle');
   const compareSelect = document.getElementById('compareSelect');
@@ -1395,7 +1532,6 @@ function tunjukGraf(namaAtlet) {
   title.textContent = `Analisis Prestasi: ${namaAtlet}`;
   
   let optionsHtml = '<option value="">— Tiada Perbandingan —</option>';
-  const atletList = mockRawData.filter(d => d.kat !== 'Jurulatih');
   atletList.forEach(a => {
     if (a.nama !== namaAtlet) {
       optionsHtml += `<option value="${a.nama}">${a.nama}</option>`;
@@ -1429,7 +1565,7 @@ function renderGraf() {
     {
       label: `Masa: ${currentPrimaryAtlet}`,
       data: dataMasa1,
-      backgroundColor: 'rgba(239, 68, 68, 0.8)', /* Merah Terang */
+      backgroundColor: 'rgba(239, 68, 68, 0.8)',
       borderColor: '#b91c1c',
       borderWidth: 1,
       borderRadius: 6,
@@ -1438,7 +1574,7 @@ function renderGraf() {
     {
       label: `Pace: ${currentPrimaryAtlet}`,
       data: dataPace1,
-      backgroundColor: 'rgba(59, 130, 246, 0.8)', /* Biru Terang */
+      backgroundColor: 'rgba(59, 130, 246, 0.8)',
       borderColor: '#1d4ed8',
       borderWidth: 1,
       borderRadius: 6,
@@ -1447,7 +1583,7 @@ function renderGraf() {
     {
       label: `Nadi: ${currentPrimaryAtlet}`,
       data: dataHr1,
-      backgroundColor: 'rgba(16, 185, 129, 0.8)', /* Hijau Terang */
+      backgroundColor: 'rgba(16, 185, 129, 0.8)',
       borderColor: '#047857',
       borderWidth: 1,
       borderRadius: 6,
@@ -1470,7 +1606,7 @@ function renderGraf() {
     datasetsConfig.push({
       label: `Masa: ${compareAtletName}`,
       data: dataMasa2,
-      backgroundColor: 'rgba(245, 158, 11, 0.8)', /* Oren Terang */
+      backgroundColor: 'rgba(245, 158, 11, 0.8)',
       borderColor: '#b45309',
       borderWidth: 1,
       borderRadius: 6,
@@ -1479,7 +1615,7 @@ function renderGraf() {
     datasetsConfig.push({
       label: `Pace: ${compareAtletName}`,
       data: dataPace2,
-      backgroundColor: 'rgba(139, 92, 246, 0.8)', /* Ungu Terang */
+      backgroundColor: 'rgba(139, 92, 246, 0.8)',
       borderColor: '#5b21b6',
       borderWidth: 1,
       borderRadius: 6,
@@ -1488,7 +1624,7 @@ function renderGraf() {
     datasetsConfig.push({
       label: `Nadi: ${compareAtletName}`,
       data: dataHr2,
-      backgroundColor: 'rgba(236, 72, 153, 0.8)', /* Merah Jambu Terang */
+      backgroundColor: 'rgba(236, 72, 153, 0.8)',
       borderColor: '#be185d',
       borderWidth: 1,
       borderRadius: 6,
@@ -1499,7 +1635,7 @@ function renderGraf() {
   if(typeof latihanChart !== 'undefined' && latihanChart) latihanChart.destroy();
   
   window.latihanChart = new Chart(ctx, {
-    type: 'bar', /* Ditukar kepada graf palang */
+    type: 'bar',
     data: {
       labels: labels,
       datasets: datasetsConfig

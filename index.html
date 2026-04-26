@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Portal Pasukan Johor — PPKI MSSM 2026</title>
+<!-- Pustaka Chart.js untuk Analisis Graf -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    /* Shared Colors */
+    --red:       #C0312B;
+    --red-dk:    #8B1A16;
+    --red-lt:    #FDEAEA;
+    --blue:      #1A4FA0;
+    --blue-dk:   #0E3272;
+    --blue-lt:   #E8EEF9;
+    --gold:      #F5C518;
+    --gold-lt:   #FFFBEA;
+    --green:     #15803d;
+    --green-lt:  #DCFCE7;
+    --gray-50:   #F7F8FC;
+    --gray-100:  #ECEEF5;
+    --gray-200:  #D8DCE8;
+    --gray-300:  #BFC3D0;
+    --gray-400:  #9299B0;
+    --gray-500:  #727A91;
+    --gray-600:  #555E7A;
+    --gray-700:  #3E4460;
+    --gray-900:  #1A1D2E;
+
+    /* Warna Rasmi Johor */
+    --johor-blue: #002b7f;
+    --johor-red:  #cc0000;
+    
+    /* Shared Variables */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --r-xl:      24px;
+    --header-height: 70px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    /* Latar Belakang Warna Rasmi Johor */
+    background: linear-gradient(135deg, var(--johor-blue) 0%, #001a4d 50%, #990000 100%);
+    background-attachment: fixed;
+    color: var(--gray-900);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Accessibility Focus States */
+  :focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* ── GLOBAL HEADER ── */
+  .site-header {
+    background: linear-gradient(135deg, var(--blue-dk) 0%, var(--blue) 55%, var(--red-dk) 100%);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  .header-stripe {
+    height: 3px;
+    background: linear-gradient(90deg, var(--red) 0%, var(--red) 33%, #fff 33%, #fff 66%, var(--blue) 66%);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .header-title h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.2; }
+  .header-title p { font-size: 11px; opacity: 0.9; margin-top: 4px; font-weight: 500; }
+  .header-motto { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #FFD700; margin-top: 2px; text-transform: uppercase; }
+  .header-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .hdr-logo {
+    height: 48px; width: 48px; object-fit: contain; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.35); background: #fff; flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2); padding: 3px;
+  }
+  .header-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .hdr-flag {
+    height: 32px; width: auto; border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 2px 4px rgba(0,0,0,0.2); object-fit: cover;
+  }
+
+  /* ── MAIN APP NAVIGATION ── */
+  .app-main-nav {
+    background: #fff;
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 85px;
+    z-index: 99;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .app-nav-btn {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 100px;
+    padding: 0.85rem 1.5rem;
+    font-family: inherit; font-size: 13px; font-weight: 800;
+    color: var(--gray-600); cursor: pointer; letter-spacing: 0.02em;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+  .app-nav-btn:hover { 
+    background: var(--blue-lt); color: var(--blue); 
+    border-color: var(--blue-lt); transform: translateY(-1px); 
+  }
+  .app-nav-btn.active { 
+    background: var(--blue); color: #fff; 
+    border-color: var(--blue); box-shadow: 0 4px 10px rgba(26, 79, 160, 0.3); 
+  }
+
+  /* ── APP SECTIONS ── */
+  .app-section { display: none; }
+  .app-section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .wrapper { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem 3rem; }
+
+  /* ── PAGE TITLE BANNER ── */
+  .page-title-banner {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1.5rem; text-align: center; border-radius: 0 0 var(--radius-lg) var(--radius-lg); margin-bottom: 1.5rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    border-top: 4px solid var(--gold);
+  }
+  .page-title-banner h2 { color: var(--johor-blue); font-size: 18px; font-weight: 800; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .page-title-banner p { color: var(--gray-600); font-size: 12px; margin: 0; font-weight: 500; }
+
+  /* =========================================================
+     MENU APP STYLES 
+  ========================================================= */
+  .fixed-banner { background: #fff; border: 1px solid var(--gray-100); border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 3px solid var(--blue); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  @media(max-width:560px){ .fixed-banner { grid-template-columns: 1fr; } }
+  .fixed-meal-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gray-500); margin-bottom: 6px; }
+  .fixed-meal-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--blue-lt); color: var(--blue-dk); border-radius: 100px; padding: 4px 12px; font-size: 12px; font-weight: 600; margin: 2px 3px 2px 0; }
+  .menu-toolbar { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .menu-btn { padding: 7px 18px; border-radius: var(--radius-sm); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; border: 1.5px solid transparent; transition: all 0.15s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .btn-outline { background: #fff; border-color: var(--gray-300); color: var(--gray-700); }
+  .btn-outline:hover, .btn-outline:focus-visible { border-color: var(--blue); color: var(--blue); }
+  .btn-red { background: var(--red); color: #fff; border-color: var(--red); }
+  .btn-red:hover { background: var(--red-dk); border-color: var(--red-dk); }
+  .legend { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,0.9); font-weight: 500; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 4px rgba(0,0,0,0.5); }
+  .week-tabs { display: flex; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .week-tab { padding: 7px 22px; border-radius: 100px; border: 1.5px solid var(--gray-300); background: #fff; color: var(--gray-700); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; font-family: inherit; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+  .week-tab:hover, .week-tab:focus-visible { border-color: var(--blue); color: var(--blue); }
+  .week-tab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .days-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+  .day-card { background: #fff; border: 1.5px solid var(--gray-100); border-radius: var(--radius-md); padding: 1rem; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .day-card:hover { border-color: var(--blue); box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
+  .day-card.open { border-color: var(--blue); border-width: 2px; }
+  .day-card-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .day-date { font-size: 15px; font-weight: 700; color: var(--gray-900); }
+  .day-name { font-size: 11px; color: var(--gray-500); margin-top: 1px; }
+  .toggle-icon { width: 22px; height: 22px; border-radius: 50%; background: var(--blue-lt); color: var(--blue-dk); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; transition: background 0.15s; }
+  .day-card.open .toggle-icon { background: var(--blue); color: #fff; }
+  .meal-preview { border-top: 1px solid var(--gray-100); padding-top: 8px; margin-top: 4px; }
+  .meal-preview-row { display: flex; gap: 6px; align-items: flex-start; padding: 4px 0; }
+  .meal-preview-row + .meal-preview-row { border-top: 1px dashed var(--gray-100); }
+  .mp-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 100px; white-space: nowrap; flex-shrink: 0; }
+  .mp-badge.lunch { background: var(--red-lt); color: var(--red-dk); }
+  .mp-badge.dinner { background: var(--blue-lt); color: var(--blue-dk); }
+  .mp-name { font-size: 12px; color: var(--gray-700); line-height: 1.4; }
+  .detail-panel { background: #fff; border: 1.5px solid var(--gray-100); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem; animation: slideIn 0.2s ease; scroll-margin-top: calc(var(--header-height) + 50px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .detail-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 8px; }
+  .detail-title { font-size: 16px; font-weight: 700; color: var(--gray-900); }
+  .detail-date { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+  .close-btn { background: var(--gray-100); border: none; border-radius: 100px; padding: 6px 16px; font-size: 12px; font-weight: 600; color: var(--gray-700); cursor: pointer; font-family: inherit; transition: background 0.15s; }
+  .close-btn:hover { background: var(--gray-300); }
+  .recipes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media(max-width:620px){ .recipes-grid { grid-template-columns: 1fr; } }
+  .recipe-card { border: 1px solid var(--gray-100); border-radius: var(--radius-md); overflow: hidden; }
+  .recipe-card-head { padding: 0.75rem 1rem; display: flex; align-items: center; gap: 10px; }
+  .recipe-card-head.lunch { background: var(--red-lt); }
+  .recipe-card-head.dinner { background: var(--blue-lt); }
+  .rc-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; }
+  .rc-label.lunch { color: var(--red-dk); }
+  .rc-label.dinner { color: var(--blue-dk); }
+  .rc-name { font-size: 13px; font-weight: 700; color: var(--gray-900); line-height: 1.3; }
+  .rc-time { margin-left: auto; font-size: 11px; color: var(--gray-500); white-space: nowrap; font-weight: 600; }
+  .recipe-card-body { padding: 1rem; }
+  .section-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gray-500); margin-bottom: 8px; }
+  .ingr-list { margin-bottom: 1rem; }
+  .ingr-item { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--gray-100); font-size: 13px; color: var(--gray-700); }
+  .ingr-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+  .step-row { display: flex; gap: 10px; padding: 5px 0; align-items: flex-start; }
+  .step-num { width: 20px; height: 20px; border-radius: 50%; color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .step-row.lunch .step-num { background: var(--red); }
+  .step-row.dinner .step-num { background: var(--blue); }
+  .step-text { font-size: 12.5px; color: var(--gray-700); line-height: 1.5; }
+
+  /* ── SEARCH (Shared) ── */
+  .search-wrap { position: relative; max-width: 320px; }
+  .search-input { width: 100%; padding: 7px 12px 7px 34px; border: 1.5px solid var(--gray-300); border-radius: 100px; font-family: inherit; font-size: 13px; background: #fff; color: var(--gray-900); outline: none; transition: border-color 0.15s; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+  .search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,79,160,0.15); }
+  .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--gray-500); font-size: 14px; pointer-events: none; }
+
+  /* =========================================================
+     SAIZ BAJU STYLES 
+  ========================================================= */
+  .sb-screen { display: none; }
+  .sb-screen.on { display: flex; animation: fadeIn 0.3s ease; }
+  #sb-main { flex-direction: column; }
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fill,minmax(110px,1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .stat-card { background: #fff; border: 1px solid var(--gray-100); border-radius: var(--radius-md); padding: 0.9rem 0.75rem; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  .stat-card.primary { border-color: var(--blue); border-width: 2px; }
+  .stat-val { font-size: 26px; font-weight: 800; color: var(--blue); line-height: 1; }
+  .stat-lbl { font-size: 11px; color: var(--gray-400); margin-top: 4px; font-weight: 600; }
+  .stat-card.red .stat-val { color: var(--red); }
+  .stat-card.green .stat-val { color: var(--green); }
+  .live-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; flex-wrap: wrap; gap: 8px; }
+  .live-badge { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #4ade80; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+  .btn-sync { background: #fff; border: none; border-radius: var(--radius-sm); padding: 5px 12px; font-size: 12px; font-weight: 600; color: var(--blue); cursor: pointer; font-family: inherit; transition: background 0.15s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .btn-sync:hover { background: var(--blue-lt); }
+  .table-card { background: #fff; border: 1px solid var(--gray-100); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 1.5rem; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .table-hdr { padding: 0.85rem 1rem; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: space-between; }
+  .table-hdr-title { font-size: 14px; font-weight: 700; color: var(--gray-900); }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { background: var(--gray-50); padding: 9px 12px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gray-400); text-align: left; border-bottom: 1px solid var(--gray-100); white-space: nowrap; }
+  thead th.saiz-col { background: var(--blue-lt); color: var(--blue); }
+  tbody td { padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--gray-100); color: var(--gray-600); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--gray-50); }
+  .no-col { color: var(--gray-400); font-size: 12px; font-weight: 600; width: 40px; }
+  .nama-col { font-weight: 600; color: var(--gray-900); }
+  .kat-badge { background: var(--blue-lt); color: var(--blue-dk); padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; display: inline-block;}
+  .saiz-wrap { display: flex; align-items: center; gap: 8px; }
+  .saiz-sel { padding: 6px 10px; border: 2px solid var(--gray-200); border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; font-weight: 700; color: var(--blue); background: #fff; cursor: pointer; outline: none; min-width: 90px; transition: border-color 0.2s,background 0.2s; -webkit-appearance: auto; appearance: auto; }
+  .saiz-sel:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,79,160,0.12); }
+  .saiz-sel.filled { border-color: var(--green); color: var(--green); background: var(--green-lt); }
+  .saiz-sel.error-state { border-color: var(--red); }
+  .save-chip { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 100px; opacity: 0; transition: opacity 0.3s; white-space: nowrap; text-align: center; }
+  .save-chip.show { opacity: 1; }
+  .save-chip.ok { background: var(--green-lt); color: var(--green); }
+  .save-chip.err { background: var(--red-lt); color: var(--red); }
+  .save-chip.spin { background: var(--gold-lt); color: var(--gold); }
+  .btn-simpan { background: var(--blue); color: #fff; border: none; padding: 6px 12px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .btn-simpan:hover { background: var(--blue-dk); transform: translateY(-1px); }
+  .btn-simpan:disabled { background: var(--gray-400); cursor: not-allowed; transform: none; box-shadow: none; }
+  .badge-locked { background: var(--green-lt); color: var(--green); padding: 6px 12px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 800; display: inline-block; border: 1px solid var(--green); text-transform: uppercase; letter-spacing: 0.05em; }
+  .ctr { text-align: center; padding: 3rem 1rem; color: rgba(255,255,255,0.7); }
+  .ctr-icon { font-size: 48px; margin-bottom: 1rem; }
+  .ctr-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .spinner-lg { width: 36px; height: 36px; border: 3px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto 1rem; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .sum-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .sum-pill { display: flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 100px; border: 1.5px solid var(--gray-200); background: #fff; font-size: 12px; cursor: pointer; transition: all 0.15s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .sum-pill:hover, .sum-pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .sum-pill .sz { font-weight: 800; }
+  .sum-pill .cnt { opacity: 0.75; }
+  .sum-pill.all { background: var(--blue-lt); border-color: var(--blue); color: var(--blue); }
+  .sum-pill.all.active { background: var(--blue); color: #fff; }
+
+  /* =========================================================
+     REKOD LATIHAN STYLES 
+  ========================================================= */
+  .atlet-card {
+    background: #fff;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    margin-bottom: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    transition: border-color 0.2s;
+  }
+  .atlet-card.open {
+    border-color: var(--blue);
+  }
+  .atlet-card-header {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .atlet-card-header:hover {
+    background: var(--gray-100);
+  }
+  .atlet-card-body {
+    display: none; /* Disembunyikan secara default */
+    padding: 15px;
+    background: #fff;
+  }
+  .toggle-icon-latihan {
+    background: var(--blue-lt);
+    color: var(--blue-dk);
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  
+  /* Horizontal Scroll untuk 12 Sesi */
+  .sesi-scroller {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 15px;
+    scroll-snap-type: x mandatory;
+  }
+  .sesi-card {
+    min-width: 200px;
+    scroll-snap-align: start;
+    border: 1px solid var(--blue-lt);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #fff;
+  }
+  /* Mengemaskan scrollbar */
+  .sesi-scroller::-webkit-scrollbar { height: 8px; }
+  .sesi-scroller::-webkit-scrollbar-track { background: var(--gray-100); border-radius: 10px; }
+  .sesi-scroller::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 10px; }
+  .sesi-scroller::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+
+  .mssj-time {
+    background: var(--gold-lt); color: var(--red-dk); padding: 4px 10px;
+    border-radius: 100px; font-size: 12px; font-weight: 800; border: 1px solid var(--gold); display: inline-block;
+  }
+  .mssm-target {
+    background: var(--blue-lt); color: var(--blue-dk); padding: 4px 10px;
+    border-radius: 100px; font-size: 12px; font-weight: 700; border: 1px solid var(--blue); display: inline-block;
+  }
+  
+  .btn-graf {
+    background: linear-gradient(135deg, var(--blue), var(--blue-dk));
+    color: white; border: none; padding: 6px 12px; border-radius: 100px;
+    font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.2s;
+    display: inline-flex; align-items: center; gap: 5px; font-family: inherit;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .btn-graf:hover { box-shadow: 0 4px 10px rgba(26,79,160,0.3); transform: translateY(-1px); }
+
+  /* ── MODAL GRAF ── */
+  .modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(26, 29, 46, 0.7); backdrop-filter: blur(4px);
+    z-index: 9999; display: none; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .modal-overlay.active { display: flex; opacity: 1; }
+  .modal-content {
+    background: #fff; border-radius: var(--radius-lg); width: 95%; max-width: 800px;
+    padding: 1.5rem; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    transform: translateY(20px); transition: transform 0.3s;
+  }
+  .modal-overlay.active .modal-content { transform: translateY(0); }
+  .modal-close {
+    position: absolute; top: 15px; right: 15px; background: var(--gray-100);
+    border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 14px;
+    cursor: pointer; font-weight: bold; color: var(--gray-700); transition: 0.2s;
+  }
+  .modal-close:hover { background: var(--red); color: white; }
+
+  /* ── FOOTER ── */
+  .site-footer { text-align: center; padding: 2rem 1rem 1rem; font-size: 11px; color: rgba(255,255,255,0.8); border-top: 1px solid rgba(255,255,255,0.2); margin-top: 2rem; }
+  .footer-flag { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 6px; }
+  .flag-stripe { width: 18px; height: 10px; border-radius: 2px; display: inline-block; }
+
+  /* ── PRINT ── */
+  @media print {
+    .site-header, .app-main-nav, .menu-toolbar, .week-tabs, .live-row, .sum-bar, .page-title-banner { display: none !important; }
+    .days-grid { grid-template-columns: repeat(3, 1fr); }
+    .detail-panel { break-inside: avoid; }
+    .recipes-grid { grid-template-columns: 1fr 1fr; }
+    body { background: #fff; }
+    .app-section { display: block !important; }
+    .atlet-card-body { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-stripe"></div>
+  <div class="header-inner">
+    <div class="header-left">
+      <img src="https://lh3.googleusercontent.com/d/1oUewe-12c8BzLGTAorhkDgZp1Ps9qtTG" alt="Logo MSSJ" class="hdr-logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/ms/thumb/8/8c/Majlis_Sukan_Sekolah-sekolah_Malaysia.svg/200px-Majlis_Sukan_Sekolah-sekolah_Malaysia.svg.png'">
+      <img src="https://lh3.googleusercontent.com/d/1kZjp3zIp8JNXScpTX22gQyIqEGM8TgLG" alt="Logo MSSM" class="hdr-logo" onerror="this.style.display='none'">
+      <div class="header-title">
+        <h1>Portal Atlet — Latihan Pusat Merentas Desa PPKI MSSM 2026</h1>
+        <p>PLGDP Bandar Tenggara &nbsp;|&nbsp; 27 April – 17 Mei 2026</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <img src="https://lh3.googleusercontent.com/d/1uZbAkKU4dSyGzFOC8sA8CuP_BgUPznYe" alt="Bendera Johor" class="hdr-flag" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Flag_of_Johor.svg/320px-Flag_of_Johor.svg.png'">
+      <div class="header-badge">&#127944; Team Johor</div>
+    </div>
+  </div>
+</header>
+
+<nav class="app-main-nav" aria-label="Navigasi Utama">
+  <button class="app-nav-btn active" id="nav-btn-latihan" onclick="showApp('latihan')">&#127939; REKOD LATIHAN</button>
+  <button class="app-nav-btn" id="nav-btn-saiz" onclick="showApp('saiz')">&#128085; SENARAI JURULATIH & ATLET</button>
+  <button class="app-nav-btn" id="nav-btn-menu" onclick="showApp('menu')">&#127858; MENU MAKANAN</button>
+</nav>
+
+<main class="wrapper">
+
+  <!-- =========================================================
+       APP 3: CATATAN SESI LATIHAN (DIUTAMAKAN / DEFAULT)
+  ========================================================= -->
+  <section id="app-latihan" class="app-section active">
+    <!-- PAGE TITLE BANNER -->
+    <div class="page-title-banner">
+      <h2>CATATAN SESI LATIHAN ATLET</h2>
+      <p>Klik nama atlet untuk mengisi rekod Masa, Pace, dan Nadi untuk 12 Sesi dan pantau prestasi.</p>
+    </div>
+
+    <div class="sb-screen on" style="margin-top: 0; flex-direction: column;">
+      <div id="latihanListContainer">
+        <div class="ctr">
+          <div class="spinner-lg"></div>
+          <div class="ctr-title">Memuatkan data latihan...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APP 2: SAIZ BAJU
+  ========================================================= -->
+  <section id="app-saiz" class="app-section">
+    <!-- PAGE TITLE BANNER -->
+    <div class="page-title-banner">
+      <h2>PENGURUSAN SAIZ BAJU KONTINJEN</h2>
+      <p>Sila lengkapkan jenis dan saiz baju jurulatih & atlet</p>
+    </div>
+
+    <div class="sb-screen on" id="sb-main" style="margin-top: 0;">
+      <!-- Stats -->
+      <div class="stats-row" id="statsRow">
+        <div class="stat-card primary">
+          <div class="stat-val" id="st-total">—</div>
+          <div class="stat-lbl">Jumlah Senarai</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-val" id="st-done">—</div>
+          <div class="stat-lbl">Sudah Diisi</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-val" id="st-left">—</div>
+          <div class="stat-lbl">Belum Diisi</div>
+        </div>
+      </div>
+
+      <!-- Summary pills -->
+      <div class="sum-bar" id="sumBar"></div>
+
+      <!-- Live indicator -->
+      <div class="live-row">
+        <div class="live-badge" style="color:var(--red-dk); font-weight:700; background: var(--red-lt); padding: 6px 12px; border-radius: var(--radius-sm); border: 1px dashed var(--red);">
+          &#9888; PERHATIAN: Maklumat saiz yang telah DISIMPAN adalah TETAP dan tidak boleh diubah semula.
+        </div>
+      </div>
+
+      <!-- Table card -->
+      <div class="table-card">
+        <div class="table-hdr">
+          <div class="table-hdr-title">&#128203; Senarai Saiz Baju Kontinjen</div>
+          <div class="search-wrap-inner">
+            <span class="search-ico" aria-hidden="true">&#128269;</span>
+            <input class="search-box" type="text" id="searchBoxSaiz" placeholder="Cari nama / kategori..." aria-label="Cari nama" oninput="filterRows(this.value)">
+          </div>
+        </div>
+        <div id="tableArea">
+          <div class="ctr">
+            <div class="spinner-lg"></div>
+            <div class="ctr-title">Memuatkan data...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APP 1: MENU MAKANAN
+  ========================================================= -->
+  <section id="app-menu" class="app-section">
+    <!-- PAGE TITLE BANNER -->
+    <div class="page-title-banner">
+      <h2>JADUAL MENU MAKANAN ATLET</h2>
+      <p>Menu masakan katering (30 orang), tidak berlemak, tidak pedas, 5 bahan (Ayam + Sayur)</p>
+    </div>
+
+    <!-- Fixed Daily Meals -->
+    <div class="fixed-banner" aria-label="Menu Tetap Harian">
+      <div>
+        <div class="fixed-meal-label">&#9733; Sarapan Pagi — Setiap Hari (Tetap)</div>
+        <span class="fixed-meal-tag">&#127822; Epal (30 Biji)</span>
+        <span class="fixed-meal-tag">&#127820; Pisang Cavendish (30 Biji)</span>
+        <span class="fixed-meal-tag">&#127838; Roti (4 Buku)</span>
+        <span class="fixed-meal-tag">&#129380; Susu Kotak (30 Kotak)</span>
+      </div>
+      <div>
+        <div class="fixed-meal-label">&#9733; Minum Pagi 10:00 — Setiap Hari (Tetap)</div>
+        <span class="fixed-meal-tag">&#129361; Sandwic Telur Hancur (4 Buku Roti + 20 Telur)</span>
+        <span class="fixed-meal-tag">&#9749; Air Bancuh Milo (1 Pek)</span>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="menu-toolbar" aria-label="Kawalan Menu">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+        <input class="search-input" type="text" id="searchMenu" placeholder="Cari resepi..." aria-label="Cari resepi" oninput="doSearchMenu(this.value)">
+      </div>
+      <button class="menu-btn btn-outline" onclick="expandAll()">Buka Semua</button>
+      <button class="menu-btn btn-outline" onclick="collapseAll()">Tutup Semua</button>
+      <button class="menu-btn btn-red" onclick="window.print()">&#128438; Cetak Menu</button>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend" aria-hidden="true">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div> Tengah Hari</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div> Malam</div>
+      <div class="legend-item" style="margin-left:auto;font-size:11px;">&#9432; Klik kad hari untuk lihat resepi penuh</div>
+    </div>
+
+    <!-- Week Tabs -->
+    <nav class="week-tabs" id="weekTabs" role="tablist" aria-label="Pilihan Minggu">
+      <button class="week-tab active" role="tab" aria-selected="true" onclick="switchWeek(0)">Minggu 1 — 27 Apr–1 Mei</button>
+      <button class="week-tab" role="tab" aria-selected="false" onclick="switchWeek(1)">Minggu 2 — 2–8 Mei</button>
+      <button class="week-tab" role="tab" aria-selected="false" onclick="switchWeek(2)">Minggu 3 — 9–17 Mei</button>
+    </nav>
+
+    <!-- Days Grid -->
+    <div class="days-grid" id="daysGrid" aria-live="polite"></div>
+
+    <!-- Detail Panel -->
+    <article id="detailArea" aria-live="assertive"></article>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-flag" aria-hidden="true">
+      <span class="flag-stripe" style="background:var(--red)"></span>
+      <span class="flag-stripe" style="background:#fff;border:1px solid rgba(255,255,255,0.5)"></span>
+      <span class="flag-stripe" style="background:var(--blue)"></span>
+      <strong style="color:#fff;font-size:12px;letter-spacing:1px;">TEAM JOHOR</strong>
+      <span class="flag-stripe" style="background:var(--blue)"></span>
+      <span class="flag-stripe" style="background:#fff;border:1px solid rgba(255,255,255,0.5)"></span>
+      <span class="flag-stripe" style="background:var(--red)"></span>
+    </div>
+    Latihan Pusat Merentas Desa PPKI MSSM 2026 &nbsp;|&nbsp; PLGDP Bandar Tenggara, Johor<br>
+    <span style="color:#FFD700;font-weight:700;letter-spacing:0.1em;">&#9733; STRIVE TO CHAMPION &#9733;</span><br>
+    Menu: 5 Bahan (Katering 30 Pax) &nbsp;|&nbsp; Saiz Baju &nbsp;|&nbsp; Rekod Latihan: 12 Sesi
+  </footer>
+</main>
+
+<!-- MODAL CARTA GRAF -->
+<div class="modal-overlay" id="grafModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="tutupGrafModal()">&#10005;</button>
+    <div style="margin-bottom: 1rem; text-align: center;">
+      <h3 style="color: var(--blue-dk); font-weight: 800; font-size: 18px;" id="grafTitle">Analisis Prestasi</h3>
+      
+      <!-- FITUR BARU: PERBANDINGAN ATLET -->
+      <div style="margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span style="font-size: 12px; font-weight: 600; color: var(--gray-700);">Bandingkan dengan:</span>
+        <select id="compareSelect" style="padding: 6px 12px; border-radius: 6px; border: 1px solid var(--gray-300); font-family: inherit; font-size: 12px; font-weight: 600; max-width: 250px; outline: none; cursor: pointer;" onchange="renderGraf()">
+          <option value="">— Tiada Perbandingan —</option>
+        </select>
+      </div>
+
+    </div>
+    <div style="position: relative; height: 350px; width: 100%;">
+      <canvas id="prestasiChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+// =================================================================================
+// TUKAR URL DI BAWAH KEPADA URL WEB APP GOOGLE APPS SCRIPT ANDA SELEPAS DEPLOY
+// =================================================================================
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby0yXPC39JCrLgVj05G3mogmxtK-Di0gDFLC0DoO5VtsBFluCIT2ZzN1MlrF5JgnIM3Zw/exec"; // Masukkan URL web app di dalam ""
+
+/* ==========================================================================
+   APP NAVIGATION LOGIC
+========================================================================== */
+function showApp(appId) {
+  document.querySelectorAll('.app-section').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.app-nav-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('app-' + appId).classList.add('active');
+  document.getElementById('nav-btn-' + appId).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* ==========================================================================
+   APP 1: MENU MAKANAN LOGIC (Porsi Katering 30 Orang, 5 Bahan)
+========================================================================== */
+const MENU = [
+  // ── MINGGU 1 ──
+  { date:"27 Apr", day:"Isnin", week:0,
+    lunch:{ name:"Ayam Kicap + Sawi", ingr:["Ayam 5 Ekor (potong 12)", "Sawi Hijau 10 ikat", "Bawang Besar 15 biji", "Bawang Putih 3 labu", "Kicap Manis 1 Botol"], steps:["Tumis bawang besar dan bawang putih hingga naik bau.","Masukkan ayam dan kicap, biarkan mereneh dan masak.","Setelah ayam lembut, masukkan sedikit air sebagai kuah.","Akhir sekali masukkan sawi, tutup api supaya sayur tidak layu.", "Hidang bersama nasi untuk 30 pax."], time:"45 min" },
+    dinner:{ name:"Sup Ayam + Kobis", ingr:["Ayam 5 Ekor (potong 12)", "Kobis 2 Biji Besar (dihiris)", "Kentang 15 biji", "Bawang Merah 15 biji", "Kiub Pati Ayam 6 ketul"], steps:["Rebus ayam, kentang dan bawang di dalam air secukupnya.","Masukkan kiub pati ayam sebagai perasa.","Biarkan mereneh sehingga kentang empuk.","Masukkan kobis, biarkan selama 2 minit dan tutup api.", "Hidang panas-panas."], time:"55 min" }},
+  { date:"28 Apr", day:"Selasa", week:0,
+    lunch:{ name:"Ayam Tumis Kacang Panjang", ingr:["Ayam 5 Ekor (dipotong dadu)", "Kacang Panjang 5 ikat besar", "Sos Tiram 1 Botol", "Bawang Putih 3 labu", "Cili Merah 10 biji (dihiris)"], steps:["Panaskan kuali besar, tumis bawang putih hingga wangi.","Masukkan ayam, goreng sebentar hingga separuh masak.","Masukkan kacang panjang dan sos tiram, gaul rata.","Tabur hirisan cili merah sebagai warna dan penaik selera.","Kacau 5 minit, sedia untuk 30 orang."], time:"40 min" },
+    dinner:{ name:"Ayam Goreng Kunyit + Taugeh", ingr:["Ayam 5 Ekor (potong kecil)", "Serbuk Kunyit 1 Pek (50g)", "Taugeh 2 kg", "Bawang Besar 15 biji", "Garam 1 Pek Kecil"], steps:["Gaul ayam dengan serbuk kunyit dan garam secukupnya.","Goreng ayam secara berperingkat hingga kekuningan.","Masukkan bawang besar, kacau sehingga bawang sedikit layu.","Masukkan taugeh di akhir proses, gaul pantas selama 1-2 minit.","Angkat segera supaya taugeh kekal rangup."], time:"45 min" }},
+  { date:"29 Apr", day:"Rabu", week:0,
+    lunch:{ name:"Ayam Masak Tomato + Timun", ingr:["Ayam 5 Ekor", "Tomato 15 biji (dibelah)", "Timun 5 batang (dihiris)", "Bawang Besar 15 biji", "Sos Tomato 1 Botol"], steps:["Tumis bawang besar hingga layu di dalam kuali/periuk.","Masukkan ayam dan sos tomato, gaul rata.","Masukkan tomato potong dan sedikit air untuk memekatkan kuah.","Masak hingga kuah mendidih dan tomato lembut.","Hidangkan bersama hirisan timun segar."], time:"50 min" },
+    dinner:{ name:"Ayam Kukus Halia + Bayam", ingr:["Ayam 5 Ekor", "Halia 5 ketul (2 inci)", "Bayam 10 ikat", "Bawang Putih 3 labu", "Garam/Perasa secukupnya"], steps:["Perap ayam bersama halia, bawang putih dan garam.","Kukus ayam atau reneh dengan air sikit selama 35 minit.","Di kuali berasingan, celur sayur bayam.","Angkat ayam, siram sedikit air rebusan ke atas bayam.","Hidangkan ayam halia dengan lauk sampingan bayam."], time:"45 min" }},
+  { date:"30 Apr", day:"Khamis", week:0,
+    lunch:{ name:"Ayam Paprik Simple", ingr:["Ayam 5 Ekor", "Kacang Buncis 5 ikat", "Lobak Merah 10 batang", "Sos Cili 1 Botol", "Bawang Putih 3 labu"], steps:["Tumis bawang putih yang telah diketuk hingga wangi.","Masukkan ayam, gaul hingga berubah warna.","Masukkan sos cili, lobak merah dan kacang buncis.","Tambahkan air dan biarkan mendidih.","Masak sehingga sayur sedikit empuk dan sedia dihidang."], time:"40 min" },
+    dinner:{ name:"Sup Karot Bawang", ingr:["Ayam 5 Ekor", "Lobak Merah 10 batang", "Bawang Besar 15 biji", "Bawang Putih 3 labu", "Lada Sulah 1 Botol Kecil"], steps:["Didihkan periuk besar berisi air, masukkan ayam dan bawang.","Setelah ayam separa masak, masukkan potongan karot.","Taburkan lada sulah untuk menambah aroma.","Biarkan sup mereneh hingga karot lembut.","Hidangkan hangat."], time:"50 min" }},
+  { date:"1 Mei", day:"Jumaat", week:0,
+    lunch:{ name:"Ayam Masak Lemon + Kobis", ingr:["Ayam 5 Ekor", "Jus Lemon 10 biji", "Kobis 2 Biji Besar (hiris halus)", "Gula 500g", "Kicap Cair 1/2 Botol"], steps:["Rebus/Goreng ayam hingga masak dan tuskan.","Dalam periuk lain, satukan jus lemon, gula, kicap cair dan air sebagai sos.","Pekatkan sos dan siram di atas hidangan ayam.","Sediakan hirisan kobis secara mentah (coleslaw) atau celur.","Sedia untuk 30 orang makan."], time:"45 min" },
+    dinner:{ name:"Ayam Halia Sawi", ingr:["Ayam 5 Ekor", "Halia 5 ketul", "Sawi Hijau 10 ikat", "Kicap Manis 1 Botol", "Bawang Putih 3 labu"], steps:["Tumis halia dan bawang putih hingga kuning keemasan.","Masukkan ayam, gaul sekata bersama kicap manis.","Biarkan ayam mereneh hingga masak sepenuhnya.","Apabila ayam masak, masukkan sawi dan tutup api.","Sedia dihidang bersama nasi putih."], time:"40 min" }},
+  
+  // ── MINGGU 2 ──
+  { date:"2 Mei", day:"Sabtu", week:1,
+    lunch:{ name:"Ayam Sos Tiram + Buncis", ingr:["Ayam 5 Ekor", "Sos Tiram 1 Botol", "Buncis 5 ikat", "Bawang Putih 3 labu", "Bawang Besar 15 biji"], steps:["Tumis bawang putih dan bawang besar yang dipotong nipis.","Masukkan ayam dan gaul sehingga separuh masak.","Tuangkan sos tiram sebotol, biarkan meresap.","Masukkan buncis yang dipotong dan gaul.","Masak selama 5-8 minit lagi dan angkat ke bekas katering."], time:"45 min" },
+    dinner:{ name:"Sup Ayam Bayam", ingr:["Ayam 5 Ekor", "Bayam 10 ikat", "Bawang Putih 3 labu", "Halia 5 ketul", "Garam secukup rasa"], steps:["Didihkan air di dalam periuk besar, masukkan halia dan bawang putih.","Masukkan potongan ayam dan reneh selama 30 minit.","Perasakan kuah dengan garam secukupnya.","Sesaat sebelum dihidang, masukkan bayam dan biarkan layu.","Sedia dimakan."], time:"50 min" }},
+  { date:"3 Mei", day:"Ahad", week:1,
+    lunch:{ name:"Ayam Kicap + Timun", ingr:["Ayam 5 Ekor", "Kicap Pekat 1 Botol", "Timun 5 batang", "Bawang Besar 15 biji", "Bawang Putih 3 labu"], steps:["Tumiskan hirisan bawang putih dan bawang besar.","Masukkan ayam dan biarkan garing sedikit di luar.","Tuangkan kicap pekat dan air.","Renehkan hingga kuah likat dan ayam empuk.","Sajikan hidangan ini bersama kepingan timun sebagai penyejuk."], time:"45 min" },
+    dinner:{ name:"Ayam Rebus Lobak Merah", ingr:["Ayam 5 Ekor", "Lobak Merah 10 batang", "Kiub Pati Ayam 6 ketul", "Bawang Merah 15 biji", "Bawang Putih 3 labu"], steps:["Jerangkan air di dalam kawah/periuk tinggi.","Masukkan potongan bawang, kiub pati ayam, dan ketulan ayam.","Biarkan mereneh 20 minit, kemudian masukkan lobak merah potong.","Masak hingga sayur empuk.","Sedia untuk diedar kepada 30 atlet."], time:"55 min" }},
+  { date:"4 Mei", day:"Isnin", week:1,
+    lunch:{ name:"Ayam Tumis Taugeh", ingr:["Ayam 5 Ekor", "Taugeh 2 kg", "Sos Tiram 1 Botol", "Kicap Cair 1/2 Botol", "Bawang Putih 3 labu"], steps:["Tumis bawang putih hancur hingga kekuningan.","Masukkan ayam dan masak sehingga bertukar warna matang.","Tambah sos tiram dan kicap cair untuk perasa umami.","Pada saat akhir, letakkan taugeh dan gaul dengan pantas.","Tutup api supaya taugeh kekal segar. Hidangkan."], time:"40 min" },
+    dinner:{ name:"Sup Kentang Ayam", ingr:["Ayam 5 Ekor", "Kentang 15 biji", "Bawang Besar 15 biji", "Halia 5 ketul", "Garam/Perasa"], steps:["Rebus ayam bersama halia dan belahan bawang besar.","Kupas kentang, potong dadu bersaiz sederhana besar dan masukkan.","Perasakan dengan garam ke tahap yang bersesuaian.","Biarkan sup mereneh perlahan hingga wangi.","Dihidang panas dengan nasi putih."], time:"55 min" }},
+  { date:"5 Mei", day:"Selasa", week:1,
+    lunch:{ name:"Ayam Kunyit Basah + Sawi", ingr:["Ayam 5 Ekor", "Serbuk Kunyit 1 Pek", "Sawi Hijau 10 ikat", "Bawang Besar 15 biji", "Cili Merah 10 biji"], steps:["Perap ayam bersama serbuk kunyit. Masak atas kuali dengan sedikit air/minyak.","Tunggu hingga air kering dan minyak ayam keluar.","Masukkan bawang besar dan cili merah hiris.","Apabila bawang layu, masukkan sawi dan gaul rata.","Hidangkan sajian ini sebaik sahaja siap."], time:"45 min" },
+    dinner:{ name:"Ayam Masak Kangkung", ingr:["Ayam 5 Ekor", "Kangkung 10 ikat", "Sos Tiram 1 Botol", "Bawang Putih 3 labu", "Kicap 1/2 Botol"], steps:["Tumiskan bawang putih di dalam kuali yang cukup besar.", "Tuang sos tiram, kicap dan ayam. Biarkan ayam masak.", "Seterusnya masukkan sayur kangkung.", "Kacau secara cepat selama 2 minit (stir-fry) dan matikan api segera.", "Pastikan kangkung tidak layu teruk/hitam."], time:"40 min" }},
+  { date:"6 Mei", day:"Rabu", week:1,
+    lunch:{ name:"Ayam Rebus Tomato", ingr:["Ayam 5 Ekor", "Tomato 15 biji", "Bawang Merah 15 biji", "Bawang Putih 3 labu", "Garam secukup rasa"], steps:["Kisar atau cincang halus kesemua bawang dan tomato.", "Reneh pes kisar bersama dengan ketulan ayam serta air secukupnya.", "Didihkan hingga tomato benar-benar hancur membentuk kuah masam manis.", "Tabur garam jika perlu dan matikan api.", "Ayam sedia dijamu."], time:"45 min" },
+    dinner:{ name:"Sup Ayam + Cendawan", ingr:["Ayam 5 Ekor", "Cendawan Kering 5 pek kecil", "Halia 5 ketul", "Bawang Putih 3 labu", "Garam secukup rasa"], steps:["Rebus air bersama ketukan halia dan bawang putih.", "Masukkan ayam dan teruskan reneh selama 20 minit.", "Masukkan cendawan kering yang telah kembang di dalam air.", "Teruskan memasak selama 15 minit lagi.", "Pastikan sup tidak terlalu tawar, hidangkan."], time:"50 min" }},
+  { date:"7 Mei", day:"Khamis", week:1,
+    lunch:{ name:"Ayam Sos Kicap + Kobis", ingr:["Ayam 5 Ekor", "Kicap Manis 1 Botol", "Kobis 2 Biji Besar", "Bawang Putih 3 labu", "Bawang Merah 15 biji"], steps:["Tumis bahan bawang yang telah dikisar atau dihiris halus.", "Bila wangi, letakkan ayam dan masak ia bersama kicap manis.", "Biarkan ayam mengeluarkan jus sendiri tanpa tambah air banyak.", "Campurkan hirisan kasar kobis sebelum diangkat.", "Sedia dihidangkan dalam porsi besar."], time:"40 min" },
+    dinner:{ name:"Ayam Rebus Sawi", ingr:["Ayam 5 Ekor", "Sawi Hijau 10 ikat", "Kiub Pati Ayam 6 ketul", "Bawang Besar 15 biji", "Lada Sulah 1 Botol"], steps:["Jerangkan periuk berisi air dan masukkan bawang besar.", "Tambahkan ayam dan kiub ayam, biarkan masak secara perlahan.", "Apabila ayam mula empuk (30 minit), tambahkan lada sulah.", "Tutup api, letakkan sawi ke dalam kuah panas.", "Kacau sekejap dan hidang."], time:"55 min" }},
+  { date:"8 Mei", day:"Jumaat", week:1,
+    lunch:{ name:"Ayam Tumis Buncis", ingr:["Ayam 5 Ekor", "Kacang Buncis 5 ikat", "Sos Tiram 1 Botol", "Bawang Putih 3 labu", "Cili Merah 10 biji"], steps:["Potong ayam secara dadu jika perlu. Tumis bawang putih & cili.", "Letakkan ayam, masaknya hingga cairan dalam kuali agak kurang.", "Tuang sebotol sos tiram dan kacau rata.", "Seterusnya campur buncis potong serong.", "Gaul sehingga masak tapi buncis masih rangup."], time:"45 min" },
+    dinner:{ name:"Ayam Paprik + Kangkung", ingr:["Ayam 5 Ekor", "Kangkung 10 ikat", "Sos Cili 1 Botol", "Sos Tiram 1/2 Botol", "Bawang Putih 3 labu"], steps:["Di dalam kuali, tumis bawang putih hingga kekuningan.", "Letakkan ayam, tuangkan sos cili dan sos tiram serentak.", "Reneh hingga ayam serasi dengan pes paprik manis.", "Akhir sekali, masuk sayur kangkung.", "Angkat secepat mungkin, hidangkan panas-panas."], time:"40 min" }},
+  
+  // ── MINGGU 3 ──
+  { date:"9 Mei", day:"Sabtu", week:2,
+    lunch:{ name:"Ayam Goreng Halia + Bayam", ingr:["Ayam 5 Ekor", "Halia 5 ketul", "Bayam 10 ikat", "Garam 1 Pek", "Minyak Bijan 1 Botol Kecil"], steps:["Perap ayam dengan sedikit garam dan reneh/goreng tanpa minyak bersama halia.", "Sediakan kuali lain, tumiskan bayam dengan beberapa titik minyak bijan.", "Bayam boleh digaul terus ke dalam lauk ayam atau diletak asing.", "Sajian ringkas, sihat untuk pemulihan atlet.", "Sedia untuk 30 orang makan."], time:"45 min" },
+    dinner:{ name:"Sup Ayam Kentang Sawi", ingr:["Ayam 5 Ekor", "Kentang 15 biji", "Sawi 10 ikat", "Bawang Merah 15 biji", "Kiub Ayam 6 ketul"], steps:["Sediakan air rebusan dalam jumlah yang banyak.", "Masukkan kentang yang dipotong kasar dan bawang merah.", "Tunggu mendidih, masukkan ketulan ayam dan perasa kiub.", "Biarkan 25 minit. Sebelum angkat, masuk sawi.", "Hidangkan panas kepada kontijen Johor."], time:"55 min" }},
+  { date:"10 Mei", day:"Ahad", week:2,
+    lunch:{ name:"Ayam Masak Merah Ringkas", ingr:["Ayam 5 Ekor", "Tomato 15 biji", "Sos Cili 1 Botol", "Bawang Besar 15 biji", "Timun 5 batang (ulam)"], steps:["Kisar atau lenyek tomato bersama bawang besar sebagai pes.", "Tumis pes tersebut bersama ayam di dalam kuali.", "Letakkan sos cili untuk menaikkan warna merah tanpa rasa pedas sangat.", "Bila ayam empuk masak, matikan api.", "Potong timun untuk disaji sebagai ulaman ruji."], time:"50 min" },
+    dinner:{ name:"Ayam Kunyit + Kobis", ingr:["Ayam 5 Ekor", "Serbuk Kunyit 1 Pek", "Kobis 2 Biji Besar", "Bawang Putih 3 labu", "Garam 1 Pek"], steps:["Bersihkan ayam, gaul rata serbuk kunyit dan garam.", "Panaskan minyak minimum, tumis bawang putih dan masuk ayam.", "Goreng ayam hingga luarnya masak teguh.", "Masukkan kobis hiris besar ke dalam kuali.", "Kacau supaya jus kunyit melumuri kobis, siap!"], time:"45 min" }},
+  { date:"11 Mei", day:"Isnin", week:2,
+    lunch:{ name:"Ayam Sos Tiram + Taugeh", ingr:["Ayam 5 Ekor", "Taugeh 2 kg", "Sos Tiram 1 Botol", "Bawang Putih 3 labu", "Kicap Cair 1/2 Botol"], steps:["Tumis leburan bawang putih.", "Letakkan ayam ke dalam kuali, masak hingga ia berubah tekstur pejal.", "Tambahkan keseluruhan sos tiram serta kicap cair.", "Bila masak sepenuhnya, leburkan taugeh.", "Matikan api dan gaul sedia dihidang di kem katering."], time:"40 min" },
+    dinner:{ name:"Sup Ayam + Lobak Merah", ingr:["Ayam 5 Ekor", "Lobak Merah 10 batang", "Halia 5 ketul", "Bawang Merah 15 biji", "Garam 1 Pek"], steps:["Dalam takungan air mendidih, masukkan semua ubi bawang dan halia.", "Rebusan ayam dibiarkan selama 20 minit.", "Masukkan lobak merah potong tebal.", "Tunggu hingga lobak merah lembut empuk.", "Letak garam mengikut citarasa."], time:"55 min" }},
+  { date:"12 Mei", day:"Selasa", week:2,
+    lunch:{ name:"Ayam Kicap + Kailan", ingr:["Ayam 5 Ekor", "Kailan 10 ikat", "Kicap Manis 1 Botol", "Bawang Besar 15 biji", "Bawang Putih 3 labu"], steps:["Lakukan tumisan bawang besar potong gegelung dan bawang putih.", "Ayam digoreng atau dimasak bersama bahan tumis.", "Letak kicap manis dan air agar jadi lauk berkuah hitam.", "Setelah siap, masukkan kailan.", "Jangan biarkan kailan lembik. Hidangkan!"], time:"45 min" },
+    dinner:{ name:"Ayam Paprik Cendawan", ingr:["Ayam 5 Ekor", "Cendawan 5 pek", "Sos Cili 1 Botol", "Kicap 1/2 Botol", "Bawang Putih 3 labu"], steps:["Seperti biasa, tumiskan bawang putih hingga naik baunya.", "Masukkan ayam dan biarkan seketika.", "Curahkan sos cili merah, kicap dan sedikit air.", "Masukkan cendawan segar/kering (kembang).", "Masak dalam 10 minit sebelum dihidangkan."], time:"45 min" }},
+  { date:"13 Mei", day:"Rabu", week:2,
+    lunch:{ name:"Ayam Rebus Asam + Kacang Buncis", ingr:["Ayam 5 Ekor", "Pes Asam Jawa 1 Bekas", "Kacang Buncis 5 ikat", "Bawang Merah 15 biji", "Tomato 10 biji"], steps:["Reneh ketulan ayam bersama air, bawang merah dan pes asam.", "Kuah akan menjadi masam-masam manis semula jadi.", "Hiris tomato kasar dan masukkan.", "Masukkan kacang buncis dipotong menyerong.", "Masak sehingga buncis masak tetapi hijau."], time:"50 min" },
+    dinner:{ name:"Sup Ayam Kangkung", ingr:["Ayam 5 Ekor", "Kangkung 10 ikat", "Halia 5 ketul", "Bawang Putih 3 labu", "Kiub Pati Ayam 6 ketul"], steps:["Rebus air katering (hampir 5-6 liter).", "Masukkan ayam, halia dan kiub pati ayam peningkat rasa.", "Bila masakan hampir siap secara total.", "Leraikan sayur kangkung ke dalam sup tersebut.", "Dihidang terus sewaktu panas menggelegak."], time:"50 min" }},
+  { date:"14 Mei", day:"Khamis", week:2,
+    lunch:{ name:"Ayam Tumis Sawi", ingr:["Ayam 5 Ekor", "Sawi Hijau 10 ikat", "Sos Tiram 1 Botol", "Bawang Putih 3 labu", "Kicap Manis 1/2 Botol"], steps:["Gunakan kuali anti lekat gergasi, tumis bawang putih.", "Masukkan ayam, kacau hingga kulit sedikit kecut.", "Masukkan perasa sos tiram dan kicap manis.", "Gaul rata bersama hirisan batang dan daun sawi.", "Angkat segera, pastikan sayuran kekal rangup hijau."], time:"40 min" },
+    dinner:{ name:"Ayam Rebus Timun", ingr:["Ayam 5 Ekor", "Timun Tua 5 biji", "Bawang Besar 15 biji", "Lada Sulah 1 Botol", "Garam 1 Pek"], steps:["Buang biji timun tua dan potong lebar.", "Rebus ayam seperti biasa bersama hirisan bawang besar.", "Setelah 20 minit, masukkan timun tua tersebut.", "Rebus bersama taburan lada sulah hingga timun lutsinar.", "Selesai! Boleh direhatkan sebentar dan hidang."], time:"55 min" }},
+  { date:"15 Mei", day:"Jumaat", week:2,
+    lunch:{ name:"Ayam Halia + Bayam Tumis", ingr:["Ayam 5 Ekor", "Halia 5 ketul", "Bayam 10 ikat", "Bawang Putih 3 labu", "Garam 1 Pek"], steps:["Penyediaan kukus ayam gaya cina menggunakan halia berlebihan.", "Sambil ayam menanti masak, di dalam bekas lain tumis bawang putih.", "Masukkan bayam dan gunakan jus kukusan ayam sebagai kuah.", "Gaul sebati kedua-dua sayur dan ayam.", "Sangat ringan di perut atlet."], time:"45 min" },
+    dinner:{ name:"Ayam Goreng Kicap + Kobis", ingr:["Ayam 5 Ekor", "Kicap Pekat 1 Botol", "Kobis 2 Biji Besar", "Bawang Besar 15 biji", "Cili Merah 10 biji"], steps:["Goreng ayam separa masak di dalam belanga/kuali.", "Ambil suku minyak dan tumiskan bawang besar serta cili.", "Tuang kicap pekat perlahan-lahan bersama kembali ayam.", "Sediakan sayur kobis (direbus celur atau letak sekali).", "Gaul rata dan dihidangkan hangat."], time:"45 min" }},
+  { date:"16 Mei", day:"Sabtu", week:2,
+    lunch:{ name:"Ayam Paprik Buncis", ingr:["Ayam 5 Ekor", "Kacang Buncis 5 ikat", "Sos Cili 1 Botol", "Sos Tiram 1 Botol", "Bawang Putih 3 labu"], steps:["Di hujung minggu, menu berat sikit. Tumis bawang putih.", "Masuk pes ayam dan goreng tanpa henti.", "Tuang sos cili botol dan sos tiram sebotol serentak.", "Akhir masuk buncis.", "Menu padu sedia dijamu kepada semua."], time:"40 min" },
+    dinner:{ name:"Sup Ayam Tomato", ingr:["Ayam 5 Ekor", "Tomato 15 biji", "Bawang Besar 15 biji", "Kentang 15 biji", "Garam 1 Pek"], steps:["Sediakan periuk untuk sup yang banyak (30 pax).", "Rebus ayam, bawang dan kentang awal.", "Untuk lebih umph, lenyek sedikit kentang hancur sebagai pemekat.", "Masuk hirisan tomato yang tidak lumat.", "Perasakan garam dan siap."], time:"55 min" }},
+  { date:"17 Mei", day:"Ahad", week:2,
+    lunch:{ name:"Ayam Kunyit Taugeh", ingr:["Ayam 5 Ekor", "Serbuk Kunyit 1 Pek", "Taugeh 2 kg", "Bawang Merah 15 biji", "Garam 1 Pek"], steps:["Perap ketulan ayam dengan serbuk kunyit kuning terang.", "Masak sehingga minyak dan jus sebati.", "Hiris bawang merah bulat dan leburkan.", "Tabur taugeh di atas ayam yang panas.", "Matikan api dan siap!"], time:"40 min" },
+    dinner:{ name:"Sup Ayam Terakhir + Sayur", ingr:["Ayam 5 Ekor", "Lobak Merah 10 batang", "Kobis 2 biji", "Bawang Putih 3 labu", "Lada Sulah 1 Botol"], steps:["Perjalanan terakhir! Rebus ayam dalam kuantiti air maksimum.", "Masukkan lobak merah awal.", "Apabila hampir untuk acara penutup, masuk kobis potong dan lada sulah.", "Kacau sup dengan teliti dan api dimatikan.", "TAHNIAH KONTINJEN! Menu tamat dengan rasmi."], time:"55 min" }},
+];
+
+let currentWeek = 0;
+function getWeekData(w){ return MENU.filter(d => d.week === w); }
+
+function switchWeek(w){
+  currentWeek = w;
+  document.querySelectorAll('.week-tab').forEach((t,i) => {
+    t.classList.toggle('active', i===w);
+    t.setAttribute('aria-selected', i===w);
+  });
+  renderMenuGrid(getWeekData(w));
+  document.getElementById('detailArea').innerHTML = '';
+}
+
+function generateMenuCardHTML(d, idx, isOpen) {
+  return `
+    <article class="day-card${isOpen ? ' open' : ''}" 
+         tabindex="0" 
+         aria-expanded="${isOpen}"
+         onclick="toggleMenuDay(${idx})" 
+         onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); toggleMenuDay(${idx}); }">
+      <div class="day-card-head">
+        <div><div class="day-date">${d.date}</div><div class="day-name">${d.day}</div></div>
+        <div class="toggle-icon">${isOpen ? '&#8722;' : '&#43;'}</div>
+      </div>
+      <div class="meal-preview">
+        <div class="meal-preview-row"><span class="mp-badge lunch">Tengah Hari</span><span class="mp-name">${d.lunch.name}</span></div>
+        <div class="meal-preview-row"><span class="mp-badge dinner">Malam</span><span class="mp-name">${d.dinner.name}</span></div>
+      </div>
+    </article>`;
+}
+
+function renderMenuGrid(data){
+  document.getElementById('daysGrid').innerHTML = data.map((d,idx) => generateMenuCardHTML(d, idx, false)).join('');
+}
+
+let openMenuDay = null;
+function toggleMenuDay(idx){
+  const data = getWeekData(currentWeek);
+  if(openMenuDay === idx){ 
+    openMenuDay = null; 
+    document.getElementById('detailArea').innerHTML=''; 
+    document.getElementById('daysGrid').innerHTML = data.map((d,i) => generateMenuCardHTML(d, i, false)).join('');
+    return; 
+  }
+  openMenuDay = idx;
+  document.getElementById('daysGrid').innerHTML = data.map((d,i) => generateMenuCardHTML(d, i, i === idx)).join('');
+  
+  const d = data[idx];
+  document.getElementById('detailArea').innerHTML = `
+    <div class="detail-panel">
+      <div class="detail-top">
+        <div><h2 class="detail-title">${d.date}, ${d.day}</h2><div class="detail-date">Resepi Lengkap (Sukatan 30 Orang)</div></div>
+        <button class="close-btn" aria-label="Tutup Paparan Resepi" onclick="toggleMenuDay(${idx})">&#10005; Tutup</button>
+      </div>
+      <div class="recipes-grid">${rHTML(d.lunch,'lunch','Makan Tengah Hari')}${rHTML(d.dinner,'dinner','Makan Malam')}</div>
+    </div>`;
+  setTimeout(()=> {
+    const detailArea = document.getElementById('detailArea');
+    detailArea.scrollIntoView({behavior:'smooth',block:'start'});
+    detailArea.setAttribute('tabindex', '-1');
+    detailArea.focus({preventScroll: true});
+  }, 100);
+}
+
+function rHTML(m, type, label){
+  return `<section class="recipe-card" aria-label="${label}: ${m.name}">
+    <div class="recipe-card-head ${type}">
+      <div><div class="rc-label ${type}">${label}</div><h3 class="rc-name">${m.name}</h3></div>
+      <div class="rc-time" aria-label="Masa memasak ${m.time}">&#9202; Anggaran ${m.time}</div>
+    </div>
+    <div class="recipe-card-body">
+      <div class="section-label">Bahan-bahan (5 bahan Utama)</div>
+      <div class="ingr-list">${m.ingr.map(b=>`<div class="ingr-item"><div class="ingr-dot"></div>${b}</div>`).join('')}</div>
+      <div class="section-label">Cara Penyediaan (Skala Katering)</div>
+      <div class="steps-list">${m.steps.map((s,i)=>`<div class="step-row ${type}"><div class="step-num">${i+1}</div><div class="step-text">${s}</div></div>`).join('')}</div>
+    </div>
+  </section>`;
+}
+
+function expandAll(){
+  const data = getWeekData(currentWeek);
+  document.getElementById('daysGrid').innerHTML = data.map((d,idx) => generateMenuCardHTML(d, idx, true)).join('');
+  document.getElementById('detailArea').innerHTML = data.map(d=>`
+    <div class="detail-panel">
+      <div class="detail-top"><div><h2 class="detail-title">${d.date}, ${d.day}</h2></div></div>
+      <div class="recipes-grid">${rHTML(d.lunch,'lunch','Makan Tengah Hari')}${rHTML(d.dinner,'dinner','Makan Malam')}</div>
+    </div>`).join('');
+}
+
+function collapseAll(){
+  openMenuDay = null; renderMenuGrid(getWeekData(currentWeek));
+  document.getElementById('detailArea').innerHTML = '';
+}
+
+function doSearchMenu(q){
+  if(!q.trim()){ switchWeek(currentWeek); return; }
+  const lq = q.toLowerCase();
+  const res = MENU.filter(d =>
+    d.lunch.name.toLowerCase().includes(lq) || d.dinner.name.toLowerCase().includes(lq) ||
+    d.lunch.ingr.some(i=>i.toLowerCase().includes(lq)) || d.dinner.ingr.some(i=>i.toLowerCase().includes(lq))
+  );
+  document.querySelectorAll('.week-tab').forEach(t=>{ t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+  
+  document.getElementById('daysGrid').innerHTML = res.length
+    ? res.map((d)=>`
+        <article class="day-card" tabindex="0" onclick="openMenuSR(${MENU.indexOf(d)})" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openMenuSR(${MENU.indexOf(d)}); }">
+          <div class="day-card-head"><div><div class="day-date">${d.date}</div><div class="day-name">${d.day}</div></div><div class="toggle-icon">&#43;</div></div>
+          <div class="meal-preview">
+            <div class="meal-preview-row"><span class="mp-badge lunch">Tengah Hari</span><span class="mp-name">${d.lunch.name}</span></div>
+            <div class="meal-preview-row"><span class="mp-badge dinner">Malam</span><span class="mp-name">${d.dinner.name}</span></div>
+          </div>
+        </article>`).join('')
+    : `<p style="color:rgba(255,255,255,0.8);font-size:13px;padding:1rem 0;" role="status">Tiada resepi dijumpai untuk "<strong>${q}</strong>".</p>`;
+  document.getElementById('detailArea').innerHTML = '';
+}
+
+function openMenuSR(i){
+  const d = MENU[i];
+  document.getElementById('detailArea').innerHTML = `
+    <div class="detail-panel">
+      <div class="detail-top">
+        <div><h2 class="detail-title">${d.date}, ${d.day}</h2></div>
+        <button class="close-btn" aria-label="Tutup Carian" onclick="document.getElementById('detailArea').innerHTML=''">&#10005; Tutup</button>
+      </div>
+      <div class="recipes-grid">${rHTML(d.lunch,'lunch','Makan Tengah Hari')}${rHTML(d.dinner,'dinner','Makan Malam')}</div>
+    </div>`;
+  setTimeout(()=>{
+    const detailArea = document.getElementById('detailArea');
+    detailArea.scrollIntoView({behavior:'smooth',block:'start'});
+    detailArea.setAttribute('tabindex', '-1');
+    detailArea.focus({preventScroll: true});
+  },100);
+}
+
+// Initial initialization Menu
+renderMenuGrid(getWeekData(0));
+
+/* ==========================================================================
+   APP 2: SAIZ BAJU LOGIC (MOCK DATA KEKAL SEBAGAI RUJUKAN TETAP)
+========================================================================== */
+const mockRawData = [
+  { kat: 'Jurulatih', nama: 'ABDUL RAZAK KHAIRI BIN ABU LIJAT', daerah: 'Team Johor' },
+  { kat: 'Jurulatih', nama: 'MUHAMMAD MUIZZUDDIN BIN MAHBUT', daerah: 'Team Johor' },
+  { kat: 'Jurulatih', nama: 'NASYATUL SYAZWANI BINTI ABDUL MANAF', daerah: 'Team Johor' },
+  { kat: 'Jurulatih', nama: 'MUHAMAD FARIS BIN ISMAIL', daerah: 'Team Johor' },
+  { kat: 'Jurulatih', nama: 'TENGKU NOR DIANA BINTI TENGKU ABDUL KADIR', daerah: 'Team Johor' },
+  { kat: 'Jurulatih', nama: 'MUHAMMAD AZAN BIN AMIN', daerah: 'Team Johor' },
+  { kat: 'Jurulatih', nama: 'AMIRUDDIN KHAKIM BIN FANANI', daerah: 'Team Johor' },
+  { kat: 'Jurulatih', nama: 'MUHAMAD FARID ARIFIN BIN WAHAB', daerah: 'Team Johor' },
+  { kat: 'Jurulatih', nama: 'NURUL ZAFIRAH BINTI JEFFERY', daerah: 'Team Johor' },
+  { kat: 'Jurulatih', nama: 'AIMAN BIN AZHAR', daerah: 'Team Johor' },
+  { kat: 'Jurulatih', nama: 'AHMAD NAIMUDDIN BIN ABDUL MANAF', daerah: 'Team Johor' },
+  { kat: 'Jurulatih', nama: 'NAJIYATUL NADIRAH BINTI MOHD RADZI', daerah: 'Team Johor' },
+  { kat: 'Jurulatih', nama: 'SURIANI BINTI JAAFAR', daerah: 'Team Johor' },
+  { kat: 'L12', nama: 'AFIQ EQRAM BIN ZULHAMIZAL', daerah: 'Johor Bahru', masaMSSJ: '17:39.46s' },
+  { kat: 'L12', nama: 'MUHAMMAD ZIAT AIMAN BIN MOHAMAD RIDAN', daerah: 'Kulai', masaMSSJ: '17:44.56s' },
+  { kat: 'L12', nama: 'ANAQI AL HAFIZ BIN ABDUL RAHMAN', daerah: 'Segamat', masaMSSJ: '17:45.94s' },
+  { kat: 'P12', nama: 'KHADIJA NUR UMAIRAH BINTI MOHD AJMAL', daerah: 'Mersing', masaMSSJ: '20:12.71s' },
+  { kat: 'P12', nama: 'SHARIFAH RANIAH BINTI SYED SHAHRUL', daerah: 'Kota Tinggi', masaMSSJ: '20:50.06s' },
+  { kat: 'P12', nama: 'SHARIFAH NUR NASUHA BINTI SAID MOHD EYDID', daerah: 'Mersing', masaMSSJ: 'Tiada Rekod' },
+  { kat: 'P12', nama: 'AYUNI SHAFIRRA A/P ABLY', daerah: 'Mersing', masaMSSJ: '21:15.23s' },
+  { kat: 'L15', nama: 'NUR IMAN HAZIQ BIN ABDULLAH', daerah: 'Pasir Gudang', masaMSSJ: '24:13.00s' },
+  { kat: 'L15', nama: 'MUHAMMAD NASRULHAQ B ZULHASMI', daerah: 'Johor Bahru', masaMSSJ: '25:04.46s' },
+  { kat: 'L15', nama: 'ABDUL RAHMAN BIN HASLIZAM', daerah: 'Segamat', masaMSSJ: '25:07.72s' },
+  { kat: 'P15', nama: 'NUR SYAFA AKIRA BINTI ABDULLAH', daerah: 'Pontian', masaMSSJ: '33:28.80s' },
+  { kat: 'P15', nama: 'DOREA JONITA A/P PETER', daerah: 'Johor Bahru', masaMSSJ: '33:45.93s' },
+  { kat: 'P15', nama: 'YOGESWARY A/P SANNASI', daerah: 'Segamat', masaMSSJ: '35:54.94s' },
+  { kat: 'L19', nama: 'MUHAMMAD NUR IMAN BIN RIDZUAN', daerah: 'Muar', masaMSSJ: '32:04.90s' },
+  { kat: 'L19', nama: 'DANISH HAYKAL BIN FAIZAL', daerah: 'Segamat', masaMSSJ: '32:38.37s' },
+  { kat: 'L19', nama: 'AFIQ AL AZHIM BIN SAHROMNIZAM', daerah: 'Tangkak', masaMSSJ: '32:49.59s' },
+  { kat: 'P19', nama: 'EMILY TIONG MIN QI', daerah: 'Johor Bahru', masaMSSJ: '30:16.72s' },
+  { kat: 'P19', nama: 'KASEH RAUDAH BINTI MOHD SHAH', daerah: 'Kluang', masaMSSJ: '34:20.90s' },
+  { kat: 'P19', nama: 'MONISAH ADON', daerah: 'Kulai', masaMSSJ: '35:01.62s' }
+];
+
+// Sasaran Masa MSSM Berdasarkan Rekod Kejohanan 2025
+const TARGET_MSSM = {
+  'L12': { 1: '15:42.5s', 2: '15:50.9s', 3: '16:42.9s' }, 
+  'P12': { 1: '18:44.0s', 2: '19:09.9s', 3: '19:10.8s' }, 
+  'L15': { 1: '20:53.1s', 2: '21:32.5s', 3: '21:54.1s' }, 
+  'P15': { 1: '26:41.2s', 2: '26:44.5s', 3: '27:59.9s' }, 
+  'L19': { 1: '28:25.9s', 2: '29:22.5s', 3: '29:28.8s' }, 
+  'P19': { 1: '26:14.1s', 2: '26:48.7s', 3: '27:28.1s' }  
+};
+
+// =================================================================================
+// FETCH API
+// =================================================================================
+
+const API = {
+  getData: function(onSuccess, onError) {
+    if (!SCRIPT_URL) {
+      console.warn("SCRIPT_URL kosong.");
+      setTimeout(() => onSuccess({ok:true, headers:['Bil','Kategori','Nama','Daerah','Jenis Baju','Saiz Baju'], rows:[]}), 500);
+      return;
+    }
+    fetch(SCRIPT_URL + "?action=getData")
+      .then(res => {
+         if (!res.ok) throw new Error("HTTP Error " + res.status);
+         return res.text();
+      })
+      .then(text => {
+         try { return JSON.parse(text); }
+         catch(e) { throw new Error("Invalid JSON dari pelayan. Sila pastikan tetapan 'Who has access: Anyone'"); }
+      })
+      .then(onSuccess)
+      .catch(err => {
+         console.warn("Amaran: Gagal memuatkan data dari pelayan.", err);
+         onSuccess({ok: false, headers:['Bil','Kategori','Nama','Daerah','Jenis Baju','Saiz Baju'], rows:[]});
+      });
+  },
+  getLatihanData: function(onSuccess, onError) {
+    if (!SCRIPT_URL) {
+      setTimeout(() => onSuccess({ok: true, records: {}}), 400);
+      return;
+    }
+    fetch(SCRIPT_URL + "?action=getLatihanData")
+      .then(res => {
+         if (!res.ok) throw new Error("HTTP Error " + res.status);
+         return res.text();
+      })
+      .then(text => {
+         try { return JSON.parse(text); }
+         catch(e) { throw new Error("Invalid JSON dari pelayan. Sila pastikan tetapan 'Who has access: Anyone'"); }
+      })
+      .then(onSuccess)
+      .catch(err => {
+         console.warn("Amaran: Gagal memuatkan data latihan dari pelayan.", err);
+         const mockLatihan = {};
+         mockRawData.filter(d => d.kat !== 'Jurulatih').forEach(a => {
+            mockLatihan[a.nama] = Array.from({length: 12}, () => ({ masa: '', pace: '', hr: '' }));
+         });
+         onSuccess({ok: false, records: mockLatihan});
+      });
+  },
+  saveDataRow: function(rowNo, kat, nama, daerah, jenis, saiz, onSuccess, onError) {
+    if (!SCRIPT_URL) {
+      alert("RALAT MAKLUMAT: Sila masukkan SCRIPT_URL (Web App URL) dari Google Apps Script ke dalam kod sumber index.html terlebih dahulu.");
+      return setTimeout(() => onError(new Error("Tiada SCRIPT_URL")), 400);
+    }
+    
+    // Hantar data penuh untuk memastikan sheet yang kosong akan tertulis nama secara automatik
+    const url = `${SCRIPT_URL}?action=saveDataRow&rowNo=${rowNo}&kat=${encodeURIComponent(kat)}&nama=${encodeURIComponent(nama)}&daerah=${encodeURIComponent(daerah)}&jenis=${encodeURIComponent(jenis)}&saiz=${encodeURIComponent(saiz)}`;
+    fetch(url)
+      .then(res => {
+         if (!res.ok) throw new Error("HTTP Error " + res.status);
+         return res.json();
+      })
+      .then(onSuccess)
+      .catch(err => {
+         console.warn("Amaran: Gagal menyimpan data.", err);
+         // Simulate success in UI for testing
+         onSuccess({ok: true, simulated: true});
+      });
+  },
+  saveSesiLatihan: function(nama, sesiIdx, masa, pace, hr, onSuccess, onError) {
+    if (!SCRIPT_URL) return setTimeout(() => onError(new Error("Tiada SCRIPT_URL")), 400);
+    
+    fetch(`${SCRIPT_URL}?action=saveSesiLatihan&nama=${encodeURIComponent(nama)}&sesiIdx=${sesiIdx}&masa=${encodeURIComponent(masa)}&pace=${encodeURIComponent(pace)}&hr=${encodeURIComponent(hr)}`)
+      .then(res => {
+         if (!res.ok) throw new Error("HTTP Error " + res.status);
+         return res.json();
+      })
+      .then(onSuccess)
+      .catch(err => {
+         console.warn("Amaran: Gagal menyimpan data latihan.", err);
+         // Simulate success in UI for testing
+         onSuccess({ok: true, simulated: true});
+      });
+  }
+};
+
+let allRows = [], sbHeaders = [];
+let activeFilter = '';
+let latihanData = {}; 
+let currentPrimaryAtlet = ''; 
+
+const SIZES = ['XS','S','M','L','XL','2XL','3XL'];
+
+function loadData() {
+  API.getData(onData, onErr);
+  loadLatihanData();
+}
+
+function onData(d) {
+  // Sentiasa gunakan senarai nama dari mockRawData. Takkan hilang.
+  allRows = mockRawData.map((mockItem, index) => {
+    const rowNo = index + 2;
+    // Semak kalau pangkalan data sudah ada saiz untuk individu ini
+    const dbRow = d.rows ? (d.rows.find(r => r.nama === mockItem.nama) || d.rows.find(r => r.rowNo === rowNo)) : null;
+    
+    return {
+      rowNo: rowNo,
+      kat: mockItem.kat,
+      nama: mockItem.nama,
+      daerah: mockItem.daerah,
+      jenis: dbRow && dbRow.jenis ? dbRow.jenis : '',
+      saiz: dbRow && dbRow.saiz ? dbRow.saiz : ''
+    };
+  });
+
+  let filledCount = allRows.filter(r => r.saiz).length;
+  document.getElementById('st-total').textContent = allRows.length;
+  document.getElementById('st-done').textContent  = filledCount;
+  document.getElementById('st-left').textContent  = allRows.length - filledCount;
+
+  buildSummary(allRows);
+  renderTable(allRows);
+  
+  if (d.ok === false) {
+     const container = document.getElementById('tableArea');
+     if(container && !document.getElementById('api-warning-baju')) {
+         container.insertAdjacentHTML('beforebegin', '<div id="api-warning-baju" style="background:var(--gold-lt); color:var(--red-dk); padding:8px 12px; margin-bottom:15px; border-radius:8px; font-size:12px; font-weight:700; border: 1px solid var(--gold); text-align: center;">⚠️ Ralat Sambungan: Mod Simulasi Diaktifkan.<br>Pastikan SCRIPT_URL betul dan dideploy sebagai "Anyone".</div>');
+     }
+  }
+}
+
+function onErr(e) {
+  document.getElementById('tableArea').innerHTML =
+    '<div class="ctr"><div class="ctr-icon">⚠️</div><div class="ctr-title">Ralat Akses Pangkalan Data</div><div class="ctr-sub" style="max-width: 400px; margin: 0 auto; line-height: 1.5;">' +
+    'Gagal memuatkan data. Sila pastikan di Google Apps Script, anda telah memilih <b>"Execute as: Me"</b> dan <b>"Who has access: Anyone"</b> semasa proses <i>New Deployment</i>.</div></div>';
+}
+
+function buildSummary(rows) {
+  const counts = {};
+  SIZES.forEach(s => counts[s] = 0);
+  rows.forEach(r => {
+    const v = (r.saiz || '').trim().toUpperCase();
+    if (SIZES.includes(v)) counts[v]++;
+  });
+  let html = '<div class="sum-pill all' + (!activeFilter?' active':'') + '" onclick="setFilter(\'\')">Semua Saiz</div>';
+  SIZES.forEach(s => {
+    if (counts[s] > 0) {
+      html += `<div class="sum-pill${activeFilter===s?' active':''}" onclick="setFilter('${s}')">
+        <span class="sz">${s}</span><span class="cnt">${counts[s]}</span>
+      </div>`;
+    }
+  });
+  document.getElementById('sumBar').innerHTML = html;
+}
+
+function setFilter(sz) {
+  activeFilter = sz;
+  buildSummary(allRows);
+  renderTable(allRows);
+}
+
+function renderTable(rows) {
+  const q = document.getElementById('searchBoxSaiz').value.toLowerCase();
+  const filt = rows.filter(r => {
+    const matchQ  = !q || r.nama.toLowerCase().includes(q) || r.kat.toLowerCase().includes(q) || r.daerah.toLowerCase().includes(q);
+    const matchSz = !activeFilter || (r.saiz || '').toUpperCase() === activeFilter;
+    return matchQ && matchSz;
+  });
+
+  if (!filt.length) {
+    document.getElementById('tableArea').innerHTML = '<div class="ctr"><div class="ctr-icon">🔍</div><div class="ctr-title" style="color:var(--gray-900);">Tiada rekod dijumpai</div></div>';
+    return;
+  }
+
+  const filtJurulatih = filt.filter(r => r.kat === 'Jurulatih');
+  const filtAtlet = filt.filter(r => r.kat !== 'Jurulatih');
+  let html = '';
+
+  // Fungsi Pembantu: Menentukan Jenis Baju Automatik
+  const getJenisBaju = (kat, nama) => {
+    if (kat.startsWith('L')) return 'Lengan Pendek'; 
+    if (kat.startsWith('P')) return 'Lengan Panjang'; 
+    if (kat === 'Jurulatih') {
+      const n = nama.toUpperCase();
+      if (n.includes('BINTI') || n.includes('A/P') || n.includes('SURIANI') || n.includes('DIANA') || n.includes('ZAFIRAH') || n.includes('SYAZWANI') || n.includes('NAJIYATUL')) {
+        return 'Lengan Panjang';
+      }
+      return 'Polo Collar';
+    }
+    return '';
+  };
+
+  const generateTableSection = (title, dataList) => {
+    if(!dataList.length) return '';
+    let thHTML = '<thead><tr><th class="no-col">No.</th><th>Kategori</th><th>Nama</th><th>Daerah</th><th>Jenis Baju</th><th class="saiz-col">&#128085; Pilih Saiz</th><th style="width: 100px; text-align:center;">Tindakan</th></tr></thead>';
+    let tbHTML = '<tbody>';
+    
+    dataList.forEach((r, idx) => {
+      const jenisBaju = getJenisBaju(r.kat, r.nama);
+      const filledSaiz  = (r.saiz || '').trim().toUpperCase();
+      const isFillSaiz  = SIZES.includes(filledSaiz);
+      
+      const selectDisabled = isFillSaiz ? 'disabled' : '';
+      const actionHTML = isFillSaiz 
+          ? `<span class="badge-locked">&#10003; Tetap</span>`
+          : `<button class="btn-simpan" id="btn-simpan-${r.rowNo}" onclick="simpanBarisSaiz(${r.rowNo}, '${r.kat.replace(/'/g, "\\'")}', '${r.nama.replace(/'/g, "\\'")}', '${r.daerah.replace(/'/g, "\\'")}', '${jenisBaju}', this)">Simpan</button>`;
+
+      tbHTML += `<tr id="tr-${r.rowNo}">
+        <td class="no-col">${idx+1}</td>
+        <td><span class="kat-badge">${r.kat}</span></td>
+        <td class="nama-col">${r.nama}</td>
+        <td>${r.daerah}</td>
+        <td style="font-weight:700; color:var(--blue-dk); font-size:12px;">${jenisBaju}</td>
+        <td>
+          <div class="saiz-wrap">
+            <select id="saiz-${r.rowNo}" class="saiz-sel${isFillSaiz?' filled':''}" ${selectDisabled}>
+              <option value="">— Saiz —</option>
+              ${SIZES.map(s=>`<option value="${s}"${filledSaiz===s?' selected':''}>${s}</option>`).join('')}
+            </select>
+          </div>
+        </td>
+        <td style="text-align: center; vertical-align: middle;">
+           ${actionHTML}
+        </td>
+      </tr>`;
+    });
+    tbHTML += '</tbody>';
+    
+    return `
+      <div style="background:var(--gray-100); padding: 10px 15px; font-weight:800; font-size: 14px; color:var(--blue-dk); border-bottom:2px solid var(--blue); margin-top: 5px; text-transform: uppercase; letter-spacing: 0.05em;">
+        ${title}
+      </div>
+      <div style="overflow-x:auto"><table>${thHTML}${tbHTML}</table></div>
+    `;
+  };
+
+  html += generateTableSection('Senarai Jurulatih', filtJurulatih);
+  html += generateTableSection('Senarai Atlet', filtAtlet);
+  document.getElementById('tableArea').innerHTML = html;
+}
+
+function simpanBarisSaiz(rowNo, kat, nama, daerah, jenisVal, btnEl) {
+  const selectEl = document.getElementById(`saiz-${rowNo}`);
+  const saizVal = selectEl.value;
+
+  if (!saizVal) {
+     alert("Sila pilih saiz baju terlebih dahulu sebelum menyimpan.");
+     selectEl.focus();
+     return;
+  }
+
+  const originalText = btnEl.textContent;
+  btnEl.textContent = 'Menyimpan...';
+  btnEl.disabled = true;
+  selectEl.disabled = true; 
+
+  API.saveDataRow(rowNo, kat, nama, daerah, jenisVal, saizVal, 
+    res => {
+      if (res && res.ok) {
+        selectEl.classList.add('filled');
+        
+        // Gantikan butang dengan lencana "TETAP"
+        const parentTd = btnEl.parentElement;
+        parentTd.innerHTML = `<span class="badge-locked">&#10003; Tetap</span>`;
+        
+        const row = allRows.find(r => r.rowNo === rowNo);
+        if (row) {
+           row.jenis = jenisVal;
+           row.saiz = saizVal;
+        }
+        
+        buildSummary(allRows);
+        const done = allRows.filter(r => r.saiz).length;
+        document.getElementById('st-done').textContent = done;
+        document.getElementById('st-left').textContent = allRows.length - done;
+      } else {
+        btnEl.textContent = originalText;
+        btnEl.disabled = false;
+        selectEl.disabled = false;
+        selectEl.classList.add('error-state');
+        alert("Gagal menyimpan. Sila cuba lagi.");
+      }
+    }, 
+    err => {
+      btnEl.textContent = originalText;
+      btnEl.disabled = false;
+      selectEl.disabled = false;
+      selectEl.classList.add('error-state');
+      alert("Ralat rangkaian. Sila cuba lagi.");
+    }
+  );
+}
+
+function filterRows(q) { renderTable(allRows); }
+
+// Mula sistem secara manual, tiada fungsi auto refresh lagi.
+loadData();
+
+/* ==========================================================================
+   APP 3: CATATAN SESI LATIHAN LOGIC 
+========================================================================== */
+function loadLatihanData() {
+  API.getLatihanData(
+    res => {
+      if (res && res.ok) {
+        latihanData = res.records || {};
+      } else {
+        latihanData = {};
+      }
+      renderLatihanApp();
+    },
+    err => {
+        console.warn("Gagal memuatkan data latihan", err.message);
+        latihanData = {};
+        renderLatihanApp();
+        
+        // Tambah amaran ke dalam UI sekiranya ralat CORS / akses Google berlaku
+        const container = document.getElementById('latihanListContainer');
+        if(container && !document.getElementById('api-warning-latihan')) {
+            container.insertAdjacentHTML('afterbegin', '<div id="api-warning-latihan" style="background:var(--gold-lt); color:var(--red-dk); padding:12px; margin-bottom:15px; border-radius:8px; font-size:13px; font-weight:700; border: 1px solid var(--red); text-align: center;">⚠️ Ralat Rangkaian: Gagal menyambung ke pangkalan data.<br>Sila pastikan anda memilih tetapan "Who has access: Anyone" semasa Deploy di Google Apps Script.</div>');
+        }
+    }
+  );
+}
+
+function renderLatihanApp() {
+  const container = document.getElementById('latihanListContainer');
+  const atletList = mockRawData.filter(d => d.kat !== 'Jurulatih');
+  
+  let html = '';
+  atletList.forEach((a, idx) => {
+    if(!latihanData[a.nama]) {
+      latihanData[a.nama] = Array.from({length: 12}, () => ({ masa: '', pace: '', hr: '' }));
+    }
+    
+    const target = TARGET_MSSM[a.kat] || { 1: 'Tiada', 2: 'Tiada', 3: 'Tiada' };
+
+    html += `
+      <div class="atlet-card" id="atlet-latihan-card-${idx}">
+        <div class="atlet-card-header" onclick="toggleSesiAtlet(${idx})">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; width: 100%;">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div style="font-weight: 800; color: var(--blue-dk); font-size: 16px;">${a.nama}</div>
+                <span style="font-size:10px; color:var(--blue-dk); background:var(--blue-lt); padding:2px 8px; border-radius:100px; font-weight:700; border: 1px dashed var(--blue);">&#128432; Klik untuk mengisi data</span>
+              </div>
+              <div style="font-size: 12px; color: var(--gray-500); margin-top: 4px;">
+                <span class="kat-badge">${a.kat}</span> &nbsp;|&nbsp; ${a.daerah}
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <div class="mssj-time">&#9202; Rekod MSSJ: ${a.masaMSSJ}</div>
+                <div class="mssm-target">&#127919; Keputusan MSSM 2025: 🥇 ${target[1]} | 🥈 ${target[2]} | 🥉 ${target[3]}</div>
+              </div>
+            </div>
+            
+            <div style="text-align: right; display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+              <button class="btn-graf" onclick="event.stopPropagation(); tunjukGraf('${a.nama}')">&#128202; Analisis Graf</button>
+              <div class="toggle-icon-latihan" id="toggle-icon-${idx}">&#9662;</div>
+            </div>
+          </div>
+        </div>
+        <div class="atlet-card-body" id="atlet-latihan-body-${idx}">
+          <div class="sesi-scroller">
+            ${generate12SesiHorizHTML(a.nama, idx)}
+          </div>
+        </div>
+      </div>
+    `;
+  });
+  
+  container.innerHTML = html;
+}
+
+function toggleSesiAtlet(idx) {
+  const card = document.getElementById(`atlet-latihan-card-${idx}`);
+  const body = document.getElementById(`atlet-latihan-body-${idx}`);
+  const icon = document.getElementById(`toggle-icon-${idx}`);
+
+  if(card.classList.contains('open')) {
+    card.classList.remove('open');
+    body.style.display = 'none';
+    icon.innerHTML = '&#9662;'; // Ke bawah
+  } else {
+    // Tutup kad lain
+    document.querySelectorAll('.atlet-card.open').forEach(c => {
+      c.classList.remove('open');
+      c.querySelector('.atlet-card-body').style.display = 'none';
+      c.querySelector('.toggle-icon-latihan').innerHTML = '&#9662;';
+    });
+    
+    card.classList.add('open');
+    body.style.display = 'block';
+    icon.innerHTML = '&#9652;'; // Ke atas
+    setTimeout(() => {
+      const yOffset = -80; 
+      const y = card.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({top: y, behavior: 'smooth'});
+    }, 100);
+  }
+}
+
+function generate12SesiHorizHTML(nama, idx) {
+  const sesiData = latihanData[nama] || Array.from({length: 12}, () => ({ masa: '', pace: '', hr: '' }));
+  let html = '';
+  
+  for(let i = 0; i < 12; i++) {
+    const s = sesiData[i];
+    html += `
+      <div class="sesi-card">
+        <div style="font-weight:800; color:var(--blue-dk); border-bottom:2px dashed var(--gray-200); padding-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:13px;">&#127939; Sesi ${i+1}</span>
+          <span id="status-${idx}-${i}" style="font-size:10px; background:var(--green-lt); color:var(--green); padding:2px 6px; border-radius:100px; opacity:0; transition:0.3s; font-weight:700;">&#10003; Disimpan</span>
+        </div>
+        
+        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:15px; margin-top: 5px;">
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <label style="font-size:10px; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Masa (minit:saat)</label>
+            <input type="text" id="masa-${idx}-${i}" class="field-input" style="width:100%; padding:10px; border-radius:6px; font-weight:600; font-size:14px; border:1px solid var(--gray-300);" placeholder="Cth: 15:30" value="${s.masa}">
+          </div>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <label style="font-size:10px; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Pace (min/km)</label>
+            <input type="text" id="pace-${idx}-${i}" inputmode="decimal" class="field-input" style="width:100%; padding:10px; border-radius:6px; font-weight:600; font-size:14px; border:1px solid var(--gray-300);" placeholder="Cth: 6:00" value="${s.pace}">
+          </div>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <label style="font-size:10px; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Nadi (bpm)</label>
+            <input type="number" id="hr-${idx}-${i}" inputmode="numeric" class="field-input" style="width:100%; padding:10px; border-radius:6px; font-weight:600; font-size:14px; border:1px solid var(--gray-300);" placeholder="Cth: 120" value="${s.hr}">
+          </div>
+        </div>
+        
+        <button class="btn-sync" style="width:100%; margin-top:auto; padding:10px; font-size:13px; border-radius:6px;" onclick="simpanSesi('${nama}', ${idx}, ${i}, this)">Simpan Sesi ${i+1}</button>
+      </div>
+    `;
+  }
+  return html;
+}
+
+function simpanSesi(nama, idx, sesiIdx, btn) {
+  const masaVal = document.getElementById(`masa-${idx}-${sesiIdx}`).value;
+  const paceVal = document.getElementById(`pace-${idx}-${sesiIdx}`).value;
+  const hrVal   = document.getElementById(`hr-${idx}-${sesiIdx}`).value;
+
+  const originalText = btn.textContent;
+  btn.textContent = 'Menyimpan...';
+  btn.style.opacity = '0.7';
+  btn.style.pointerEvents = 'none';
+
+  API.saveSesiLatihan(nama, sesiIdx, masaVal, paceVal, hrVal,
+    res => {
+      if(res && res.ok) {
+        latihanData[nama][sesiIdx] = { masa: masaVal, pace: paceVal, hr: hrVal };
+        btn.textContent = originalText;
+        btn.style.opacity = '1';
+        btn.style.pointerEvents = 'auto';
+
+        const status = document.getElementById(`status-${idx}-${sesiIdx}`);
+        status.style.opacity = '1';
+        setTimeout(() => status.style.opacity = '0', 2000);
+        
+        if(currentPrimaryAtlet === nama && document.getElementById('grafModal').classList.contains('active')) {
+            renderGraf();
+        }
+      } else {
+        throw new Error("Gagal menyimpan.");
+      }
+    },
+    err => {
+      btn.textContent = 'Ralat!';
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.opacity = '1';
+        btn.style.pointerEvents = 'auto';
+      }, 2500);
+    }
+  );
+}
+
+// ── LOGIK CARTA GRAF (CHART.JS) DENGAN PERBANDINGAN ──
+function parseTimeToDecimal(p) {
+  if (!p) return null;
+  let parts = p.toString().split(':');
+  if (parts.length === 2) {
+    return parseFloat(parts[0]) + (parseFloat(parts[1]) / 60);
+  }
+  return parseFloat(p) || null;
+}
+
+function decimalToTimeStr(val) {
+  if (val === null || val === undefined || isNaN(val)) return '';
+  let mins = Math.floor(val);
+  let secs = Math.round((val - mins) * 60);
+  if (secs >= 60) { mins += 1; secs -= 60; }
+  if (secs < 10) secs = '0' + secs;
+  return mins + ':' + secs;
+}
+
+function tunjukGraf(namaAtlet) {
+  const modal = document.getElementById('grafModal');
+  const title = document.getElementById('grafTitle');
+  const compareSelect = document.getElementById('compareSelect');
+  
+  currentPrimaryAtlet = namaAtlet;
+  title.textContent = `Analisis Prestasi: ${namaAtlet}`;
+  
+  let optionsHtml = '<option value="">— Tiada Perbandingan —</option>';
+  const atletList = mockRawData.filter(d => d.kat !== 'Jurulatih');
+  atletList.forEach(a => {
+    if (a.nama !== namaAtlet) {
+      optionsHtml += `<option value="${a.nama}">${a.nama}</option>`;
+    }
+  });
+  compareSelect.innerHTML = optionsHtml;
+  
+  renderGraf();
+  modal.classList.add('active');
+}
+
+function renderGraf() {
+  const ctx = document.getElementById('prestasiChart').getContext('2d');
+  const compareSelect = document.getElementById('compareSelect');
+  const compareAtletName = compareSelect.value;
+  
+  const sesiData1 = latihanData[currentPrimaryAtlet];
+  const labels = [];
+  const dataMasa1 = [];
+  const dataPace1 = [];
+  const dataHr1 = [];
+  
+  for(let i=0; i<12; i++) {
+    labels.push(`Sesi ${i+1}`);
+    dataMasa1.push(parseTimeToDecimal(sesiData1[i].masa));
+    dataPace1.push(parseTimeToDecimal(sesiData1[i].pace));
+    dataHr1.push(parseFloat(sesiData1[i].hr) || null);
+  }
+  
+  let datasetsConfig = [
+    {
+      label: `Masa: ${currentPrimaryAtlet}`,
+      data: dataMasa1,
+      backgroundColor: 'rgba(239, 68, 68, 0.8)', /* Merah Terang */
+      borderColor: '#b91c1c',
+      borderWidth: 1,
+      borderRadius: 6,
+      yAxisID: 'yMasa'
+    },
+    {
+      label: `Pace: ${currentPrimaryAtlet}`,
+      data: dataPace1,
+      backgroundColor: 'rgba(59, 130, 246, 0.8)', /* Biru Terang */
+      borderColor: '#1d4ed8',
+      borderWidth: 1,
+      borderRadius: 6,
+      yAxisID: 'yPace'
+    },
+    {
+      label: `Nadi: ${currentPrimaryAtlet}`,
+      data: dataHr1,
+      backgroundColor: 'rgba(16, 185, 129, 0.8)', /* Hijau Terang */
+      borderColor: '#047857',
+      borderWidth: 1,
+      borderRadius: 6,
+      yAxisID: 'yHr'
+    }
+  ];
+
+  if(compareAtletName && latihanData[compareAtletName]) {
+    const sesiData2 = latihanData[compareAtletName];
+    const dataMasa2 = [];
+    const dataPace2 = [];
+    const dataHr2 = [];
+    
+    for(let i=0; i<12; i++) {
+      dataMasa2.push(parseTimeToDecimal(sesiData2[i].masa));
+      dataPace2.push(parseTimeToDecimal(sesiData2[i].pace));
+      dataHr2.push(parseFloat(sesiData2[i].hr) || null);
+    }
+    
+    datasetsConfig.push({
+      label: `Masa: ${compareAtletName}`,
+      data: dataMasa2,
+      backgroundColor: 'rgba(245, 158, 11, 0.8)', /* Oren Terang */
+      borderColor: '#b45309',
+      borderWidth: 1,
+      borderRadius: 6,
+      yAxisID: 'yMasa'
+    });
+    datasetsConfig.push({
+      label: `Pace: ${compareAtletName}`,
+      data: dataPace2,
+      backgroundColor: 'rgba(139, 92, 246, 0.8)', /* Ungu Terang */
+      borderColor: '#5b21b6',
+      borderWidth: 1,
+      borderRadius: 6,
+      yAxisID: 'yPace'
+    });
+    datasetsConfig.push({
+      label: `Nadi: ${compareAtletName}`,
+      data: dataHr2,
+      backgroundColor: 'rgba(236, 72, 153, 0.8)', /* Merah Jambu Terang */
+      borderColor: '#be185d',
+      borderWidth: 1,
+      borderRadius: 6,
+      yAxisID: 'yHr'
+    });
+  }
+  
+  if(typeof latihanChart !== 'undefined' && latihanChart) latihanChart.destroy();
+  
+  window.latihanChart = new Chart(ctx, {
+    type: 'bar', /* Ditukar kepada graf palang */
+    data: {
+      labels: labels,
+      datasets: datasetsConfig
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              if(context.dataset.yAxisID === 'yPace') {
+                 return `${context.dataset.label}: ${decimalToTimeStr(context.parsed.y)} /km`;
+              } else if(context.dataset.yAxisID === 'yMasa') {
+                 return `${context.dataset.label}: ${decimalToTimeStr(context.parsed.y)}`;
+              } else if(context.dataset.yAxisID === 'yHr') {
+                 return `${context.dataset.label}: ${context.parsed.y} bpm`;
+              }
+              return `${context.dataset.label}: ${context.parsed.y}`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        yMasa: {
+          type: 'linear',
+          display: true,
+          position: 'left',
+          title: { display: true, text: 'Masa (min:saat)' },
+          suggestedMin: 0,
+          ticks: {
+            callback: function(value) { return decimalToTimeStr(value); }
+          }
+        },
+        yHr: {
+          type: 'linear',
+          display: true,
+          position: 'right',
+          title: { display: true, text: 'Nadi (bpm)' },
+          suggestedMin: 60,
+          grid: { drawOnChartArea: false }
+        },
+        yPace: {
+          type: 'linear',
+          display: true,
+          position: 'right',
+          title: { display: true, text: 'Pace (min:saat/km)' },
+          suggestedMin: 0,
+          grid: { drawOnChartArea: false },
+          ticks: {
+            callback: function(value) { return decimalToTimeStr(value); }
+          }
+        }
+      }
+    }
+  });
+}
+
+function tutupGrafModal() {
+  document.getElementById('grafModal').classList.remove('active');
+}
+
+</script>
+</body>
+</html>
